@@ -31,7 +31,7 @@ try {
 const DIST_DIR = path.resolve(__dirname, 'dist');
 const INDEX_FILE = path.join(DIST_DIR, 'index.html');
 const MAX_PROXY_BODY_BYTES = 25 * 1024 * 1024; // 25 MB limit for image/receipt uploads
-const PROXY_TIMEOUT_MS = 30_000;
+const PROXY_TIMEOUT_MS = 60_000; // Allow up to 60s for Render cold starts
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',

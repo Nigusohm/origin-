@@ -1,13 +1,13 @@
 ---
 deployment:
   tasks:
-    # Matches the existing origin-fresh app root. Select Node 22 in cPanel
+    # Matches the origin-react app root. Select Node 22 in cPanel
     # first, and adjust these two paths if the application root changes.
     # One shell preserves activation and stops before restart on any failure.
     - >-
       /bin/bash -c 'set -e;
-      source /home/originev/nodevenv/repositories/origin-fresh/22/bin/activate;
-      cd /home/originev/repositories/origin-fresh;
+      source /home/originev/nodevenv/repositories/origin-react/22/bin/activate;
+      cd /home/originev/repositories/origin-react;
       npm ci --include=dev --no-audit --no-fund;
       npm run build;
       mkdir -p tmp;
