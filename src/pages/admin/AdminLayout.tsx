@@ -96,7 +96,9 @@ if (isPublicAdminPath) {
           <img
             src="/images/oe-logo.png"
             alt="Origin & Everlasting Trading PLC"
-            className="h-12 w-auto object-contain shrink-0 drop-shadow-md"
+            width={591}
+            height={405}
+            className="h-12 sm:h-14 w-auto max-w-[120px] object-contain aspect-[591/405] shrink-0 drop-shadow-md"
           />
           <div>
             <div className="flex items-center gap-2">

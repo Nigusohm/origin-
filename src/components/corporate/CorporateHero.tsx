@@ -41,7 +41,9 @@ export const CorporateHero: React.FC = () => {
           <img
             src="/images/oe-logo.png"
             alt="Origin & Everlasting Trading PLC Official Logo"
-            className="w-[240px] sm:w-[320px] md:w-[360px] h-auto object-contain drop-shadow-[0_14px_40px_rgba(200,150,30,0.28)]"
+            width={591}
+            height={405}
+            className="w-[230px] sm:w-[300px] md:w-[340px] max-w-[85vw] h-auto object-contain aspect-[591/405] drop-shadow-[0_14px_40px_rgba(200,150,30,0.28)]"
           />
         </motion.div>
 

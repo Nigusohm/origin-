@@ -97,7 +97,9 @@ export const CorporateFooter: React.FC = () => {
               <img
                 src="/images/oe-logo.png"
                 alt="Origin & Everlasting Trading PLC"
-                className="w-[200px] sm:w-[220px] h-auto object-contain drop-shadow-[0_6px_20px_rgba(0,0,0,0.4)]"
+                width={591}
+                height={405}
+                className="w-[190px] sm:w-[220px] max-w-full h-auto object-contain aspect-[591/405] drop-shadow-[0_6px_20px_rgba(0,0,0,0.4)]"
               />
             </Link>
 
