@@ -27,8 +27,8 @@ export default defineConfig(({ mode }) => {
           target: backendUrl,
           changeOrigin: true,
           secure: true,
-          timeout: 30_000,
-          proxyTimeout: 30_000,
+          timeout: 60_000,
+          proxyTimeout: 60_000,
         },
       },
     },
@@ -50,36 +50,28 @@ export default defineConfig(({ mode }) => {
       cssCodeSplit: true,
       assetsInlineLimit: 4096,
       chunkSizeWarningLimit: 600,
-      rolldownOptions: {
+      rollupOptions: {
+        // Keep Rollup single-threaded and predictable on shared CloudLinux/cPanel hosts.
+        maxParallelFileOps: 2,
         output: {
-          codeSplitting: {
-            groups: [
-              {
-                name: 'react-vendor',
-                test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/,
-                priority: 40,
-              },
-              {
-                name: 'motion-vendor',
-                test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/,
-                priority: 30,
-              },
-              {
-                name: 'icons-vendor',
-                test: /node_modules[\\/]lucide-react[\\/]/,
-                priority: 25,
-              },
-              {
-                name: 'forms-vendor',
-                test: /node_modules[\\/](react-hook-form|@hookform|zod)[\\/]/,
-                priority: 20,
-              },
-              {
-                name: 'ai-vendor',
-                test: /node_modules[\\/](@ai-sdk|ai)[\\/]/,
-                priority: 15,
-              },
-            ],
+          manualChunks(id) {
+            if (!id.includes('node_modules')) return undefined;
+            if (/node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/.test(id)) {
+              return 'react-vendor';
+            }
+            if (/node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/.test(id)) {
+              return 'motion-vendor';
+            }
+            if (/node_modules[\\/]lucide-react[\\/]/.test(id)) {
+              return 'icons-vendor';
+            }
+            if (/node_modules[\\/](react-hook-form|@hookform|zod)[\\/]/.test(id)) {
+              return 'forms-vendor';
+            }
+            if (/node_modules[\\/](@ai-sdk|ai)[\\/]/.test(id)) {
+              return 'ai-vendor';
+            }
+            return undefined;
           },
           entryFileNames: 'assets/[name]-[hash].js',
           chunkFileNames: 'assets/[name]-[hash].js',

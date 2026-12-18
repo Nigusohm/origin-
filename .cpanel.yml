@@ -1,14 +1,15 @@
 ---
 deployment:
   tasks:
-    # Matches the origin-react app root. Select Node 22 in cPanel
-    # first, and adjust these two paths if the application root changes.
-    # One shell preserves activation and stops before restart on any failure.
+    # Matches the origin-react app root. Select Node 22 in cPanel first,
+    # and adjust these two paths if the application root changes.
+    # Uses npm install (CloudLinux symlink-safe) and low thread/heap caps
+    # to avoid shared-hosting NPROC / memory limits.
     - >-
       /bin/bash -c 'set -e;
       source /home/originev/nodevenv/repositories/origin-react/22/bin/activate;
       cd /home/originev/repositories/origin-react;
-      npm ci --include=dev --no-audit --no-fund;
-      npm run build;
+      npm install --include=dev --no-audit --no-fund;
+      GOMAXPROCS=1 UV_THREADPOOL_SIZE=1 NODE_OPTIONS="--max-old-space-size=1024" npm run build;
       mkdir -p tmp;
       touch tmp/restart.txt'
