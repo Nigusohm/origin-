@@ -173,8 +173,12 @@ export const CorporateHero: React.FC = () => {
             <div className="h-1 w-full bg-gradient-to-r from-[#C8961E] to-[#E2B96E]" />
             <div className="p-6 flex flex-col flex-1">
               <div className="flex items-start justify-between mb-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#C8961E]/30 to-[#E2B96E]/15 border border-[#C8961E]/40 flex items-center justify-center text-[#C8961E] group-hover:scale-110 transition-transform shadow-sm">
-                  <Building2 className="w-6 h-6" />
+                <div className="w-14 h-14 rounded-xl bg-[#F8F7F4] border border-[#C8961E]/40 p-1.5 flex items-center justify-center group-hover:scale-105 transition-transform shadow-sm overflow-hidden">
+                  <img
+                    src="/images/consulting-logo.jpg"
+                    alt="Consulting & Training Division Logo"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <span className="text-[10px] font-black text-[#C8961E]/50 tracking-[0.2em] uppercase">03</span>
               </div>
@@ -209,8 +213,12 @@ export const CorporateHero: React.FC = () => {
             <div className="h-1 w-full bg-gradient-to-r from-[#06D6A0] to-[#059669]" />
             <div className="p-6 flex flex-col flex-1">
               <div className="flex items-start justify-between mb-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#06D6A0]/30 to-[#059669]/15 border border-[#06D6A0]/40 flex items-center justify-center text-[#06D6A0] group-hover:scale-110 transition-transform shadow-sm">
-                  <Sparkles className="w-6 h-6" />
+                <div className="w-16 h-12 rounded-xl bg-black border border-purple-500/40 flex items-center justify-center group-hover:scale-105 transition-transform shadow-sm overflow-hidden">
+                  <img
+                    src="/images/branding-logo.jpg"
+                    alt="Branding & Promotion Division Logo"
+                    className="w-full h-full object-cover object-center"
+                  />
                 </div>
                 <span className="text-[10px] font-black text-[#06D6A0]/50 tracking-[0.2em] uppercase">04</span>
               </div>

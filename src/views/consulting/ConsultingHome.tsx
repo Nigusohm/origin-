@@ -86,8 +86,16 @@ export const ConsultingHome: React.FC<ConsultingHomeProps> = ({
         <div className="absolute inset-0 bg-[radial-gradient(#C8961E_1px,transparent_1px)] [background-size:24px_24px] opacity-15" />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
+          <div className="mx-auto w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#F8F7F4] border-2 border-[#C8961E]/50 p-2.5 shadow-2xl shadow-[#C8961E]/20 flex items-center justify-center">
+            <img
+              src="/images/consulting-logo.jpg"
+              alt="Strategic Consulting & Training Division Logo"
+              className="w-full h-full object-contain"
+            />
+          </div>
+
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C8961E]/20 border border-[#C8961E]/40 text-[#C8961E] text-xs font-bold uppercase tracking-wider">
-            <Building2 className="w-4 h-4" /> Strategic Management Consulting & Training Hub
+            <Building2 className="w-4 h-4" /> Strategic Management Consulting &amp; Training Hub
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-cormorant font-bold text-[#F0EDE8] tracking-tight">

@@ -119,6 +119,15 @@ export const BrandingHome: React.FC = () => {
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
+          {/* Logo */}
+          <div className="mx-auto w-40 h-28 sm:w-48 sm:h-32 rounded-2xl bg-black border-2 border-purple-500/40 overflow-hidden shadow-2xl shadow-purple-500/20">
+            <img
+              src="/images/branding-logo.jpg"
+              alt="Branding & Promotion Division Logo"
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
+
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#06D6A0]/15 border border-[#06D6A0]/40 text-[#06D6A0] text-xs font-bold uppercase tracking-wider shadow-sm">
             <Sparkles className="w-4 h-4" /> Branding &amp; Promotion Division

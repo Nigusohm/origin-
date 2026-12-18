@@ -187,8 +187,13 @@ export const DivisionsGrid: React.FC = () => {
         <AnimatedSection>
           <div className="division-panel grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-[#0C1420] border border-[#C8961E]/30 rounded-3xl p-8 sm:p-12 overflow-hidden relative doc-fold-corner">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8961E]/20 text-[#C8961E] text-xs font-bold uppercase tracking-wider">
-                <Building2 className="w-3.5 h-3.5" /> Division 03 — Consulting & Training Hub
+              <div className="flex flex-wrap items-center gap-4">
+                <div className="w-14 h-14 rounded-xl bg-[#F8F7F4] border border-[#C8961E]/40 p-1.5 flex items-center justify-center overflow-hidden shadow-md">
+                  <img src="/images/consulting-logo.jpg" alt="Consulting & Training Division Logo" className="w-full h-full object-contain" />
+                </div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8961E]/20 text-[#C8961E] text-xs font-bold uppercase tracking-wider">
+                  <Building2 className="w-3.5 h-3.5" /> Division 03 — Consulting &amp; Training Hub
+                </div>
               </div>
               <h2 className="text-3xl sm:text-4xl font-cormorant font-bold text-[#F0EDE8]">
                 Enterprise Advisory, AI Workflows & Vocational Training
@@ -247,8 +252,13 @@ export const DivisionsGrid: React.FC = () => {
         <AnimatedSection>
           <div className="division-panel grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-[#081814] border border-[#06D6A0]/30 rounded-3xl p-8 sm:p-12 overflow-hidden relative">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#06D6A0]/20 text-[#06D6A0] text-xs font-bold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5" /> Division 04 — Branding & Promotion
+              <div className="flex flex-wrap items-center gap-4">
+                <div className="w-20 h-14 rounded-xl bg-black border border-purple-500/40 flex items-center justify-center overflow-hidden shadow-md">
+                  <img src="/images/branding-logo.jpg" alt="Branding & Promotion Division Logo" className="w-full h-full object-cover object-center" />
+                </div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#06D6A0]/20 text-[#06D6A0] text-xs font-bold uppercase tracking-wider">
+                  <Sparkles className="w-3.5 h-3.5" /> Division 04 — Branding &amp; Promotion
+                </div>
               </div>
               <h2 className="text-3xl sm:text-4xl font-cormorant font-bold text-[#F4F1EC]">
                 Corporate Identity, Promotional Campaigns & Event Branding
