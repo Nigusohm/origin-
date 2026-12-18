@@ -142,8 +142,13 @@ export const DivisionsGrid: React.FC = () => {
             </div>
 
             <div className="order-1 lg:order-2 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2563EB]/20 text-[#2563EB] text-xs font-bold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5" /> Division 02 — Tˣ Digital Marketing
+              <div className="flex flex-wrap items-center gap-4">
+                <div className="w-20 h-14 rounded-xl bg-black border border-[#2563EB]/40 flex items-center justify-center overflow-hidden shadow-md">
+                  <img src="/images/tx-logo.jpg" alt="Tx Digital Marketing Logo" className="w-full h-full object-cover object-center" />
+                </div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2563EB]/20 text-[#2563EB] text-xs font-bold uppercase tracking-wider">
+                  <Sparkles className="w-3.5 h-3.5" /> Division 02 — Tˣ Digital Marketing
+                </div>
               </div>
               <h2 className="text-3xl sm:text-4xl font-cormorant font-bold text-[#F8FAFC]">
                 Performance Marketing, TikTok/Telegram Growth & AI Creative

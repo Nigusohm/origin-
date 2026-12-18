@@ -137,8 +137,12 @@ export const CorporateHero: React.FC = () => {
             <div className="h-1 w-full bg-gradient-to-r from-[#2563EB] to-[#06D6A0]" />
             <div className="p-6 flex flex-col flex-1">
               <div className="flex items-start justify-between mb-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#2563EB]/30 to-[#06D6A0]/15 border border-[#2563EB]/40 flex items-center justify-center text-[#2563EB] group-hover:scale-110 transition-transform shadow-sm">
-                  <Sparkles className="w-6 h-6" />
+                <div className="w-16 h-12 rounded-xl bg-black border border-[#2563EB]/40 flex items-center justify-center group-hover:scale-105 transition-transform shadow-sm overflow-hidden">
+                  <img
+                    src="/images/tx-logo.jpg"
+                    alt="Tx Digital Marketing Logo"
+                    className="w-full h-full object-cover object-center"
+                  />
                 </div>
                 <span className="text-[10px] font-black text-[#2563EB]/50 tracking-[0.2em] uppercase">02</span>
               </div>

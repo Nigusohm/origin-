@@ -21,6 +21,14 @@ export const DigitalHome: React.FC<DigitalHomeProps> = ({ caseStudies = initialC
         <div className="absolute inset-0 bg-[radial-gradient(#2563EB_1px,transparent_1px)] [background-size:24px_24px] opacity-20" />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
+          <div className="mx-auto w-44 h-28 sm:w-52 sm:h-32 rounded-2xl bg-black border-2 border-[#2563EB]/50 overflow-hidden shadow-2xl shadow-[#2563EB]/25">
+            <img
+              src="/images/tx-logo.jpg"
+              alt="Tx Digital Marketing Official Logo"
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
+
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#2563EB]/20 border border-[#2563EB]/40 text-[#06D6A0] text-xs font-mono-code">
             <Sparkles className="w-4 h-4 text-[#2563EB]" /> Tˣ Digital Media Agency · Addis Ababa
           </div>
