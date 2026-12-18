@@ -64,10 +64,8 @@ export const DivisionsGrid: React.FC = () => {
         <AnimatedSection>
           <div className="division-panel grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-[#0A0A0A] border border-[#C84B1A]/30 rounded-3xl p-8 sm:p-12 overflow-hidden relative">
             <div className="space-y-6">
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="h-12 px-2.5 rounded-xl bg-black border border-[#C8961E]/40 flex items-center justify-center overflow-hidden shadow-md">
-                  <img src="/images/bvibe-logo.jpg" alt="B-VIBE Garment Logo" className="h-9 w-auto object-contain" />
-                </div>
+              <div className="flex flex-wrap items-center gap-4">
+                <img src="/images/bvibe-logo.png" alt="B-VIBE Garment Logo" className="h-12 w-auto object-contain drop-shadow-md" />
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C84B1A]/20 text-[#C84B1A] text-xs font-bold uppercase tracking-wider">
                   <Shirt className="w-3.5 h-3.5" /> Division 01 — B-VIBE Garment
                 </div>

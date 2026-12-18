@@ -22,11 +22,11 @@ export const GarmentHome: React.FC<GarmentHomeProps> = ({ products = initialProd
         <div className="absolute inset-0 bg-[radial-gradient(#C84B1A_1px,transparent_1px)] [background-size:24px_24px] opacity-15" />
         
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
-          <div className="mx-auto w-fit px-5 py-3 rounded-2xl bg-black border border-[#C8961E]/40 shadow-2xl shadow-[#C84B1A]/15">
+          <div className="mx-auto flex justify-center">
             <img
-              src="/images/bvibe-logo.jpg"
+              src="/images/bvibe-logo.png"
               alt="B-VIBE Garment Official Logo"
-              className="h-16 sm:h-20 w-auto object-contain mx-auto"
+              className="h-24 sm:h-32 w-auto object-contain drop-shadow-[0_10px_28px_rgba(200,75,26,0.22)]"
             />
           </div>
 

@@ -58,22 +58,12 @@ export const CorporateNav: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center gap-6">
           
           {/* Corporate Brand Identity */}
-          <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="w-11 h-11 rounded-xl overflow-hidden border border-[#C8961E]/50 bg-[#080A0F] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform shrink-0">
-              <img
-                src="/images/oe-logo.jpg"
-                alt="Origin & Everlasting Trading PLC"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="flex flex-col justify-center">
-              <div className="font-cormorant text-xl sm:text-2xl font-semibold tracking-wider text-[#F4F1EC] group-hover:text-[#C8961E] transition-colors leading-tight">
-                ORIGIN <span className="text-[#8A9AAF] font-light">&</span> EVERLASTING
-              </div>
-              <div className="text-[10px] tracking-[0.25em] text-[#8A9AAF] uppercase font-jakarta leading-tight mt-0.5">
-                TRADING PLC · ETHIOPIA
-              </div>
-            </div>
+          <Link href="/" className="flex items-center gap-3 group shrink-0" aria-label="Origin & Everlasting Trading PLC Home">
+            <img
+              src="/images/oe-logo.png"
+              alt="Origin & Everlasting Trading PLC"
+              className="h-12 sm:h-[54px] w-auto object-contain shrink-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)] group-hover:scale-105 transition-transform"
+            />
           </Link>
 
           {/* Division Switcher Desktop Bar */}

@@ -89,27 +89,17 @@ export const CorporateFooter: React.FC = () => {
         </div>
 
         {/* Middle Section: Corporate Identity & 4 Division Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-10">
           
           {/* Column 1: Corporate Identity & HQ */}
-          <div className="lg:col-span-1 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl overflow-hidden border border-[#C8961E]/50 bg-[#080A0F] shrink-0 shadow-md">
-                <img
-                  src="/images/oe-logo.jpg"
-                  alt="Origin & Everlasting Trading PLC"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div>
-                <div className="font-cormorant text-2xl font-bold text-[#F4F1EC] leading-tight">
-                  ORIGIN <span className="text-[#C8961E]">&</span> EVERLASTING
-                </div>
-                <div className="text-[9px] tracking-[0.2em] text-[#8A9AAF] uppercase">
-                  TRADING PLC · ADDIS ABABA
-                </div>
-              </div>
-            </div>
+          <div className="md:col-span-2 lg:col-span-2 space-y-4">
+            <Link href="/" className="inline-block" aria-label="Origin & Everlasting Trading PLC Home">
+              <img
+                src="/images/oe-logo.png"
+                alt="Origin & Everlasting Trading PLC"
+                className="w-[200px] sm:w-[220px] h-auto object-contain drop-shadow-[0_6px_20px_rgba(0,0,0,0.4)]"
+              />
+            </Link>
 
             <p className="font-amharic text-xs text-[#C8961E] leading-relaxed">
               ኦሪጅን እና ኤቨርላስቲንግ ትሬዲንግ ኃ.የተ.የግ.ማ — የልብስ ስፌት ፋብሪካ፣ ዲጂታል ማርኬቲንግ እና ስትራቴጂክ አማካሪ ተቋም።

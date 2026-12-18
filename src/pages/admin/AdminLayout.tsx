@@ -93,9 +93,11 @@ if (isPublicAdminPath) {
       {/* Top Admin Header */}
       <header className="bg-[#111318] border-b border-white/10 px-4 sm:px-8 py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl overflow-hidden bg-[#080A0F] border border-[#C8961E]/40 flex items-center justify-center shrink-0 shadow-lg">
-            <img src="/images/oe-logo.jpg" alt="Origin & Everlasting Logo" className="w-full h-full object-cover" />
-          </div>
+          <img
+            src="/images/oe-logo.png"
+            alt="Origin & Everlasting Trading PLC"
+            className="h-12 w-auto object-contain shrink-0 drop-shadow-md"
+          />
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-lg font-bold text-[#F4F1EC]">Origin & Everlasting Admin Portal</h1>
