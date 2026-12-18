@@ -31,6 +31,20 @@ export const CorporateHero: React.FC = () => {
 
       <div className="relative z-10 max-w-5xl mx-auto text-center">
         
+        {/* Corporate Emblem */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto mb-5 w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border-2 border-[#C8961E]/50 shadow-2xl shadow-[#C8961E]/20 bg-[#080A0F]"
+        >
+          <img
+            src="/images/oe-logo.jpg"
+            alt="Origin & Everlasting Trading PLC Official Logo"
+            className="w-full h-full object-cover"
+          />
+        </motion.div>
+
         {/* Eyebrow */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -83,8 +97,12 @@ export const CorporateHero: React.FC = () => {
             <div className="h-1 w-full bg-gradient-to-r from-[#C84B1A] to-[#E8721F]" />
             <div className="p-6 flex flex-col flex-1">
               <div className="flex items-start justify-between mb-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#C84B1A]/30 to-[#E8721F]/15 border border-[#C84B1A]/40 flex items-center justify-center text-[#C84B1A] group-hover:scale-110 transition-transform shadow-sm">
-                  <Shirt className="w-6 h-6" />
+                <div className="h-12 px-2 rounded-xl bg-black border border-[#C8961E]/40 flex items-center justify-center group-hover:scale-105 transition-transform shadow-sm overflow-hidden">
+                  <img
+                    src="/images/bvibe-logo.jpg"
+                    alt="B-VIBE Garment Logo"
+                    className="h-9 w-auto object-contain"
+                  />
                 </div>
                 <span className="text-[10px] font-black text-[#C84B1A]/50 tracking-[0.2em] uppercase">01</span>
               </div>

@@ -1,8 +1,9 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { useOutletContext, useParams } from 'react-router-dom';
 import { MessageSquare, Send, DollarSign, Loader2, RefreshCw, AlertCircle, ChevronDown, ChevronUp } from 'lucide-react';
-import { useAuth } from '@/context/AuthContext';
-import { getStoredToken } from '@/context/AuthContext';
+import { useAuth, getAdminAuthHeaders } from '@/context/AuthContext';
+import { DivisionType } from '@/types';
 
 interface AdminEnquiry {
   id: string;
@@ -33,11 +34,14 @@ const STATUS_COLORS: Record<string, string> = {
 
 export default function AdminEnquiriesPage() {
   const { user } = useAuth();
+  const { id: routeEnquiryId } = useParams<{ id?: string }>();
+  const outletCtx = useOutletContext<{ selectedDivisionFilter?: DivisionType | 'all' } | undefined>();
+  const divisionFilter = outletCtx?.selectedDivisionFilter || 'all';
   const [enquiries, setEnquiries] = useState<AdminEnquiry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [total, setTotal] = useState(0);
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(routeEnquiryId || null);
 
   // Quote form state
   const [quoteTarget, setQuoteTarget] = useState<AdminEnquiry | null>(null);
@@ -50,12 +54,10 @@ export default function AdminEnquiriesPage() {
     setLoading(true);
     setError(null);
     try {
-      const token = getStoredToken();
-      const res = await fetch('/api/admin/enquiries?limit=100', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'X-Admin-Session-Token': token || '',
-        },
+      const params = new URLSearchParams({ limit: '100' });
+      if (user?.role === 'super_admin' && divisionFilter !== 'all') params.set('division', divisionFilter);
+      const res = await fetch(`/api/admin/enquiries?${params.toString()}`, {
+        headers: getAdminAuthHeaders(),
       });
 
       if (!res.ok) {
@@ -71,7 +73,7 @@ export default function AdminEnquiriesPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [divisionFilter, user?.role]);
 
   useEffect(() => { fetchEnquiries(); }, [fetchEnquiries]);
 
@@ -81,13 +83,11 @@ export default function AdminEnquiriesPage() {
     setQuoteSubmitting(true);
     setQuoteError(null);
     try {
-      const token = getStoredToken();
       const res = await fetch(`/api/admin/enquiries/${quoteTarget.id}/quote`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-          'X-Admin-Session-Token': token || '',
+          ...getAdminAuthHeaders(),
         },
         body: JSON.stringify({ amount_etb: quoteAmount, message: quoteMessage }),
       });

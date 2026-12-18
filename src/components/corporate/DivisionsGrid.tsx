@@ -64,8 +64,13 @@ export const DivisionsGrid: React.FC = () => {
         <AnimatedSection>
           <div className="division-panel grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-[#0A0A0A] border border-[#C84B1A]/30 rounded-3xl p-8 sm:p-12 overflow-hidden relative">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C84B1A]/20 text-[#C84B1A] text-xs font-bold uppercase tracking-wider">
-                <Shirt className="w-3.5 h-3.5" /> Division 01 — B-VIBE Garment
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="h-12 px-2.5 rounded-xl bg-black border border-[#C8961E]/40 flex items-center justify-center overflow-hidden shadow-md">
+                  <img src="/images/bvibe-logo.jpg" alt="B-VIBE Garment Logo" className="h-9 w-auto object-contain" />
+                </div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C84B1A]/20 text-[#C84B1A] text-xs font-bold uppercase tracking-wider">
+                  <Shirt className="w-3.5 h-3.5" /> Division 01 — B-VIBE Garment
+                </div>
               </div>
               <h2 className="text-3xl sm:text-4xl font-cormorant font-bold text-[#F5EEE4]">
                 Modern Ethiopian Textile Manufacturing & Fashion Retail
@@ -105,16 +110,16 @@ export const DivisionsGrid: React.FC = () => {
 
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 group h-[400px]">
               <Image
-                src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=1200"
-                alt="B-VIBE Garment Modern Apparel"
+                src="/images/bvibe-arid-women.jpg"
+                alt="B-VIBE Garment — The Arid Collection"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
+                className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent opacity-80" />
               <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-[#0A0A0A]/80 backdrop-blur-md border border-white/10">
-                <p className="text-xs font-bold text-[#F5EEE4]">Crafted in Addis Ababa Industrial Park</p>
-                <p className="text-[11px] text-[#8A9AAF] mt-1">Export-certified production line meeting EU and global quality benchmarks.</p>
+                <p className="text-xs font-bold text-[#F5EEE4]">The Arid Collection — Addis Ababa Gerji</p>
+                <p className="text-[11px] text-[#8A9AAF] mt-1">100% breathable Ethiopian cotton crafted for warm climates. Sizes S–XXL.</p>
               </div>
             </div>
           </div>

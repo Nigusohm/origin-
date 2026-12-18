@@ -1,8 +1,10 @@
 ﻿'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import { CreditCard, CheckCircle2, XCircle, Eye, Loader2, RefreshCw } from 'lucide-react';
-import { getAdminAuthHeaders } from '@/context/AuthContext';
+import { useAuth, getAdminAuthHeaders } from '@/context/AuthContext';
+import { DivisionType } from '@/types';
 
 interface PaymentRecord {
   id: string;
@@ -36,6 +38,9 @@ function getStatusBadge(status: string) {
 }
 
 export default function AdminPaymentsPage() {
+  const { user } = useAuth();
+  const outletCtx = useOutletContext<{ selectedDivisionFilter?: DivisionType | 'all' } | undefined>();
+  const divisionFilter = outletCtx?.selectedDivisionFilter || 'all';
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -48,7 +53,10 @@ export default function AdminPaymentsPage() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('/api/admin/payments', {
+      const params = new URLSearchParams();
+      if (user?.role === 'super_admin' && divisionFilter !== 'all') params.set('division', divisionFilter);
+      const q = params.toString() ? `?${params.toString()}` : '';
+      const res = await fetch(`/api/admin/payments${q}`, {
         headers: getAdminAuthHeaders(),
       });
       if (!res.ok) {
@@ -62,7 +70,7 @@ export default function AdminPaymentsPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [divisionFilter, user?.role]);
 
   useEffect(() => { fetchPayments(); }, [fetchPayments]);
 

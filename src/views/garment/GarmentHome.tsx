@@ -22,8 +22,16 @@ export const GarmentHome: React.FC<GarmentHomeProps> = ({ products = initialProd
         <div className="absolute inset-0 bg-[radial-gradient(#C84B1A_1px,transparent_1px)] [background-size:24px_24px] opacity-15" />
         
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
+          <div className="mx-auto w-fit px-5 py-3 rounded-2xl bg-black border border-[#C8961E]/40 shadow-2xl shadow-[#C84B1A]/15">
+            <img
+              src="/images/bvibe-logo.jpg"
+              alt="B-VIBE Garment Official Logo"
+              className="h-16 sm:h-20 w-auto object-contain mx-auto"
+            />
+          </div>
+
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C84B1A]/20 border border-[#C84B1A]/40 text-[#C84B1A] text-xs font-bold uppercase tracking-wider">
-            <Shirt className="w-4 h-4" /> B-VIBE Garment Manufacturing & Fashion
+            <Shirt className="w-4 h-4" /> B-VIBE Garment Manufacturing &amp; Fashion
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-cormorant font-bold text-[#F5EEE4] tracking-wide">
@@ -48,6 +56,42 @@ export const GarmentHome: React.FC<GarmentHomeProps> = ({ products = initialProd
             >
               B2B Wholesale Portal
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* The Arid Collection Showcase */}
+      <section className="max-w-7xl mx-auto pt-16 px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span className="text-xs uppercase font-bold tracking-[0.25em] text-[#C8961E]">New Release · Made in Ethiopia</span>
+            <h2 className="text-2xl sm:text-4xl font-cormorant font-bold text-[#F5EEE4] mt-1">The Arid Collection</h2>
+            <p className="text-xs sm:text-sm text-[#8A9AAF] mt-1">100% breathable Ethiopian cotton crafted for extreme heat and warm climates · Sizes S–XXL · Addis Ababa Gerji.</p>
+          </div>
+          <Link
+            href="/garment/shop"
+            className="text-xs font-bold text-[#D4B896] hover:text-[#C84B1A] flex items-center gap-1 shrink-0"
+          >
+            Shop the Collection <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="group relative rounded-3xl overflow-hidden border border-white/10 bg-[#111318] shadow-2xl">
+            <img
+              src="/images/bvibe-arid-women.jpg"
+              alt="B-VIBE The Arid Collection — Women's Breathable Ethiopian Cotton"
+              className="w-full h-[460px] object-cover object-top group-hover:scale-105 transition-transform duration-700"
+              loading="lazy"
+            />
+          </div>
+          <div className="group relative rounded-3xl overflow-hidden border border-white/10 bg-[#111318] shadow-2xl">
+            <img
+              src="/images/bvibe-arid-men.jpg"
+              alt="B-VIBE The Arid Collection — Men's Breathable Cotton"
+              className="w-full h-[460px] object-cover object-top group-hover:scale-105 transition-transform duration-700"
+              loading="lazy"
+            />
           </div>
         </div>
       </section>

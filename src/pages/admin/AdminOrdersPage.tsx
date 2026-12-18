@@ -1,8 +1,9 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import { ShoppingBag, Search, Filter, Loader2, RefreshCw, AlertCircle } from 'lucide-react';
-import { useAuth } from '@/context/AuthContext';
-import { getStoredToken } from '@/context/AuthContext';
+import { useAuth, getAdminAuthHeaders } from '@/context/AuthContext';
+import { DivisionType } from '@/types';
 
 interface AdminOrder {
   id: string;
@@ -28,6 +29,8 @@ const STATUS_COLORS: Record<string, string> = {
 
 export default function AdminOrdersPage() {
   const { user } = useAuth();
+  const outletCtx = useOutletContext<{ selectedDivisionFilter?: DivisionType | 'all' } | undefined>();
+  const divisionFilter = outletCtx?.selectedDivisionFilter || 'all';
   const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -39,16 +42,13 @@ export default function AdminOrdersPage() {
     setLoading(true);
     setError(null);
     try {
-      const token = getStoredToken();
       const params = new URLSearchParams();
       if (statusFilter !== 'all') params.set('status', statusFilter);
+      if (user?.role === 'super_admin' && divisionFilter !== 'all') params.set('division', divisionFilter);
       params.set('limit', '100');
 
       const res = await fetch(`/api/admin/orders?${params}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'X-Admin-Session-Token': token || '',
-        },
+        headers: getAdminAuthHeaders(),
       });
 
       if (!res.ok) {
@@ -64,7 +64,7 @@ export default function AdminOrdersPage() {
     } finally {
       setLoading(false);
     }
-  }, [statusFilter]);
+  }, [statusFilter, divisionFilter, user?.role]);
 
   useEffect(() => { fetchOrders(); }, [fetchOrders]);
 

@@ -94,8 +94,12 @@ export const CorporateFooter: React.FC = () => {
           {/* Column 1: Corporate Identity & HQ */}
           <div className="lg:col-span-1 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-[#C8961E] text-[#080A0F] font-cormorant font-bold text-xl flex items-center justify-center shadow-md">
-                OE
+              <div className="w-12 h-12 rounded-xl overflow-hidden border border-[#C8961E]/50 bg-[#080A0F] shrink-0 shadow-md">
+                <img
+                  src="/images/oe-logo.jpg"
+                  alt="Origin & Everlasting Trading PLC"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div>
                 <div className="font-cormorant text-2xl font-bold text-[#F4F1EC] leading-tight">
@@ -185,16 +189,16 @@ export const CorporateFooter: React.FC = () => {
             </ul>
           </div>
 
-          {/* Column 6: Division 4 - Capacity Building & Training */}
+          {/* Column 6: Division 4 - Branding & Promotion */}
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#06D6A0] tracking-wider">
-              <GraduationCap className="w-4 h-4" /> Training Division
+              <Sparkles className="w-4 h-4" /> Branding &amp; Promo
             </div>
             <ul className="space-y-2 text-xs">
-              <li><Link href="/training" className="hover:text-[#F4F1EC] transition-colors">Training Hub Home</Link></li>
-              <li><Link href="/enquire/new?title=Technical+Vocational+Training&division=training" className="hover:text-[#F4F1EC] transition-colors">Vocational Training</Link></li>
-              <li><Link href="/enquire/new?title=Enterprise+Leadership+Development&division=training" className="hover:text-[#F4F1EC] transition-colors">Leadership Development</Link></li>
-              <li><Link href="/enquire/new?title=Emerging+Technology+Integration&division=training" className="hover:text-[#F4F1EC] transition-colors">Emerging AI Tech</Link></li>
+              <li><Link href="/branding" className="hover:text-[#F4F1EC] transition-colors">Branding Hub Home</Link></li>
+              <li><Link href="/enquire/new?title=Brand+Strategy+%26+Identity+Brief&division=branding" className="hover:text-[#F4F1EC] transition-colors">Corporate Identity</Link></li>
+              <li><Link href="/enquire/new?title=Promotional+Campaign+%26+Event+Branding&division=branding" className="hover:text-[#F4F1EC] transition-colors">Event Branding</Link></li>
+              <li><Link href="/enquire/new?title=Enterprise+Leadership+Training&division=consulting" className="hover:text-[#F4F1EC] transition-colors">Leadership Training</Link></li>
             </ul>
           </div>
 

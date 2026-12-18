@@ -93,8 +93,8 @@ if (isPublicAdminPath) {
       {/* Top Admin Header */}
       <header className="bg-[#111318] border-b border-white/10 px-4 sm:px-8 py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#06D6A0] text-[#080A0F] flex items-center justify-center font-bold">
-            <Shield className="w-5 h-5" />
+          <div className="w-11 h-11 rounded-xl overflow-hidden bg-[#080A0F] border border-[#C8961E]/40 flex items-center justify-center shrink-0 shadow-lg">
+            <img src="/images/oe-logo.jpg" alt="Origin & Everlasting Logo" className="w-full h-full object-cover" />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -184,7 +184,7 @@ if (isPublicAdminPath) {
         </div>
       </div>
 
-      <div className="flex-1 p-4 sm:p-8 max-w-7xl mx-auto w-full"><Outlet /></div>
+      <div className="flex-1 p-4 sm:p-8 max-w-7xl mx-auto w-full"><Outlet context={{ selectedDivisionFilter }} /></div>
 
       {/* Change Password Modal */}
       {showPasswordModal && (

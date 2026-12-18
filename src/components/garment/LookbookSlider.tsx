@@ -5,6 +5,18 @@ import { motion } from 'framer-motion';
 export const LookbookSlider: React.FC = () => {
   const lookbookItems = [
     {
+      title: 'The Arid Collection — Women',
+      season: '100% Breathable Ethiopian Cotton · Sizes S–XXL',
+      image: '/images/bvibe-arid-women.jpg',
+      tag: 'Proudly Made in Ethiopia'
+    },
+    {
+      title: 'The Arid Collection — Men',
+      season: 'Heavy Breathable Cotton · Addis Ababa Gerji',
+      image: '/images/bvibe-arid-men.jpg',
+      tag: 'New Release 2026'
+    },
+    {
       title: 'Royal Sheger Collection',
       season: 'Autumn / Winter 2026',
       image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=1200',
