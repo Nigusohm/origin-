@@ -1,250 +1,216 @@
-import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ThemeProvider } from './context/ThemeContext';
+import React, { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Loader2 } from 'lucide-react';
+import { AuthProvider } from '@/context/AuthContext';
+import { CartProvider } from '@/context/CartContext';
+import { OrderEnquiryProvider } from '@/context/OrderEnquiryContext';
+import { ThemeProvider } from '@/context/ThemeContext';
+import { CorporateNav } from '@/components/corporate/CorporateNav';
+import { CorporateFooter } from '@/components/corporate/CorporateFooter';
+import { AIChat } from '@/components/shared/AIChat';
+import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
 
-// Layout Components
-import { CorporateNav } from './components/corporate/CorporateNav';
-import { CorporateFooter } from './components/corporate/CorporateFooter';
-import { AIChat } from './components/shared/AIChat';
+// Eagerly load the landing page for instant first paint
+import HomePage from '@/pages/HomePage';
 
-// Initial Data
-import { initialProducts, initialCaseStudies, initialConsultingSlots, initialResources } from './data/mockData';
-import { Product, CartItem, CaseStudy, ConsultingSlot, Resource } from './types';
+// Lazy-loaded corporate pages
+const AboutPage = lazy(() => import('@/views/AboutPage').then((m) => ({ default: m.AboutPage })));
+const DivisionsPage = lazy(() => import('@/views/DivisionsPage').then((m) => ({ default: m.DivisionsPage })));
+const MediaPage = lazy(() => import('@/pages/MediaPage'));
+const ContactPage = lazy(() => import('@/views/ContactPage').then((m) => ({ default: m.ContactPage })));
+const BrandingHome = lazy(() => import('@/views/branding/BrandingHome').then((m) => ({ default: m.BrandingHome })));
 
-// Pages
-import { HomePage } from './views/HomePage';
-import { AboutPage } from './views/AboutPage';
-import { DivisionsPage } from './views/DivisionsPage';
-import { MediaLibraryPage } from './views/MediaLibraryPage';
-import { ContactPage } from './views/ContactPage';
+// Lazy-loaded Garment division pages
+const GarmentHomePage = lazy(() => import('@/pages/garment/GarmentHomePage'));
+const GarmentShopPage = lazy(() => import('@/pages/garment/GarmentShopPage'));
+const GarmentProductDetailPage = lazy(() => import('@/pages/garment/GarmentProductDetailPage'));
+const GarmentWholesale = lazy(() => import('@/views/garment/GarmentWholesale').then((m) => ({ default: m.GarmentWholesale })));
+const GarmentLookbook = lazy(() => import('@/views/garment/GarmentLookbook').then((m) => ({ default: m.GarmentLookbook })));
+const GarmentCart = lazy(() => import('@/views/garment/GarmentCart').then((m) => ({ default: m.GarmentCart })));
 
-// Garment Pages
-import { GarmentHome } from './views/garment/GarmentHome';
-import { GarmentShop } from './views/garment/GarmentShop';
-import { GarmentProductDetail } from './views/garment/GarmentProductDetail';
-import { GarmentWholesale } from './views/garment/GarmentWholesale';
-import { GarmentLookbook } from './views/garment/GarmentLookbook';
-import { GarmentCart } from './views/garment/GarmentCart';
+// Lazy-loaded Digital division pages
+const DigitalHomePage = lazy(() => import('@/pages/digital/DigitalHomePage'));
+const DigitalPortfolioPage = lazy(() => import('@/pages/digital/DigitalPortfolioPage'));
+const DigitalCaseStudyDetailPage = lazy(() => import('@/pages/digital/DigitalCaseStudyDetailPage'));
+const DigitalPackages = lazy(() => import('@/views/digital/DigitalPackages').then((m) => ({ default: m.DigitalPackages })));
+const DigitalServices = lazy(() => import('@/views/digital/DigitalServices').then((m) => ({ default: m.DigitalServices })));
 
-// Digital Pages
-import { DigitalHome } from './views/digital/DigitalHome';
-import { DigitalPortfolio } from './views/digital/DigitalPortfolio';
-import { DigitalCaseStudyDetail } from './views/digital/DigitalCaseStudyDetail';
-import { DigitalPackages } from './views/digital/DigitalPackages';
-import { DigitalServices } from './views/digital/DigitalServices';
+// Lazy-loaded Consulting & Training division pages
+const ConsultingHomePage = lazy(() => import('@/pages/consulting/ConsultingHomePage'));
+const ConsultingBookPage = lazy(() => import('@/pages/consulting/ConsultingBookPage'));
+const ConsultingResourcesPage = lazy(() => import('@/pages/consulting/ConsultingResourcesPage'));
+const ConsultingResourceDetailPage = lazy(() => import('@/pages/consulting/ConsultingResourceDetailPage'));
+const ConsultingInsights = lazy(() => import('@/views/consulting/ConsultingInsights').then((m) => ({ default: m.ConsultingInsights })));
 
-// Consulting Pages
-import { ConsultingHome } from './views/consulting/ConsultingHome';
-import { ConsultingBook } from './views/consulting/ConsultingBook';
-import { ConsultingResources } from './views/consulting/ConsultingResources';
-import { ConsultingResourceDetail } from './views/consulting/ConsultingResourceDetail';
-import { ConsultingInsights } from './views/consulting/ConsultingInsights';
+// Lazy-loaded Auth, Account, Orders, Enquiries & Payments
+const LoginPage = lazy(() => import('@/pages/auth/LoginPage'));
+const SignupPage = lazy(() => import('@/pages/auth/SignupPage'));
+const ForgotPasswordPage = lazy(() => import('@/pages/auth/ForgotPasswordPage'));
+const VerifyEmailPage = lazy(() => import('@/pages/auth/VerifyEmailPage'));
+const AccountPage = lazy(() => import('@/pages/AccountPage'));
+const OrderNewPage = lazy(() => import('@/pages/OrderNewPage'));
+const EnquireNewPage = lazy(() => import('@/pages/EnquireNewPage'));
+const PaymentInstructionsPage = lazy(() => import('@/pages/PaymentInstructionsPage'));
 
-// Quick View Modal Component
-import { X, ShoppingBag } from 'lucide-react';
+// Lazy-loaded Admin Portal
+const AdminLayout = lazy(() => import('@/pages/admin/AdminLayout'));
+const AdminLoginPage = lazy(() => import('@/pages/admin/AdminLoginPage'));
+const AdminDashboardPage = lazy(() => import('@/pages/admin/AdminDashboardPage'));
+const AdminOrdersPage = lazy(() => import('@/pages/admin/AdminOrdersPage'));
+const AdminEnquiriesPage = lazy(() => import('@/pages/admin/AdminEnquiriesPage'));
+const AdminPaymentsPage = lazy(() => import('@/pages/admin/AdminPaymentsPage'));
+const AdminContentPage = lazy(() => import('@/pages/admin/AdminContentPage'));
+const AdminAccountsPage = lazy(() => import('@/pages/admin/AdminAccountsPage'));
+const AdminStaffPage = lazy(() => import('@/pages/admin/AdminStaffPage'));
 
-const QuickViewModal: React.FC<{
-  product: Product | null;
-  onClose: () => void;
-  onAddToCart: (product: Product, size: string, color: { name: string; hex: string }) => void;
-}> = ({ product, onClose, onAddToCart }) => {
-  if (!product) return null;
-  const [selectedSize, setSelectedSize] = useState(product.sizes[0] || 'M');
-  const [selectedColor, setSelectedColor] = useState(product.colors[0] || { name: 'Default', hex: '#FFFFFF' });
+// 404
+const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
-  return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="relative bg-[#0A0A0A] border border-white/20 rounded-3xl max-w-2xl w-full p-6 space-y-4 shadow-2xl">
-        <button onClick={onClose} className="absolute top-4 right-4 p-2 text-[#8A9AAF] hover:text-white">
-          <X className="w-5 h-5" />
-        </button>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-          <img src={product.images[0]} alt={product.name} className="w-full aspect-square object-cover rounded-2xl" />
-          <div className="space-y-3">
-            <span className="text-[10px] uppercase font-bold text-[#C84B1A]">{product.category}</span>
-            <h3 className="text-xl font-bold font-cormorant text-[#F5EEE4]">{product.name}</h3>
-            <div className="text-base font-bold text-[#C84B1A]">{product.price_etb.toLocaleString()} ETB (~${product.price_usd} USD)</div>
-            <p className="text-xs text-[#8A9AAF] line-clamp-3">{product.description}</p>
-            <button
-              onClick={() => {
-                onAddToCart(product, selectedSize, selectedColor);
-                onClose();
-              }}
-              className="w-full py-3 bg-[#C84B1A] text-white font-bold rounded-xl text-xs uppercase flex items-center justify-center gap-2"
-            >
-              <ShoppingBag className="w-4 h-4" /> Add to Cart
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+const ROUTE_TITLES: Record<string, string> = {
+  '/': 'Origin & Everlasting Trading PLC | Multidisciplinary Ethiopian Enterprise',
+  '/about': 'About Us | Origin & Everlasting Trading PLC',
+  '/divisions': 'Our Divisions | Origin & Everlasting Trading PLC',
+  '/media': 'Media Library | Origin & Everlasting Trading PLC',
+  '/contact': 'Contact Us | Origin & Everlasting Trading PLC',
+  '/branding': 'Branding & Promotion | Origin & Everlasting PLC',
+  '/garment': 'B-VIBE Garment | Origin & Everlasting Trading PLC',
+  '/garment/shop': 'Shop B-VIBE Garment | Origin & Everlasting Trading PLC',
+  '/garment/wholesale': 'B2B Wholesale | B-VIBE Garment',
+  '/garment/lookbook': 'Lookbook | B-VIBE Garment',
+  '/garment/cart': 'Shopping Cart | B-VIBE Garment',
+  '/digital': 'Tx Digital Agency | Origin & Everlasting Trading PLC',
+  '/digital/portfolio': 'Portfolio | Tx Digital Agency',
+  '/digital/packages': 'Packages | Tx Digital Agency',
+  '/digital/services': 'Services | Tx Digital Agency',
+  '/consulting': 'Strategic Consulting & Training | Origin & Everlasting Trading PLC',
+  '/consulting/book': 'Book a Session | Strategic Consulting',
+  '/consulting/resources': 'Resources | Strategic Consulting',
+  '/consulting/insights': 'Insights | Strategic Consulting',
+  '/login': 'Sign In | Origin & Everlasting Trading PLC',
+  '/signup': 'Create Account | Origin & Everlasting Trading PLC',
+  '/forgot-password': 'Reset Password | Origin & Everlasting Trading PLC',
+  '/auth/verify-email': 'Verify Email | Origin & Everlasting Trading PLC',
+  '/account': 'My Account | Origin & Everlasting Trading PLC',
+  '/order/new': 'New Order | Origin & Everlasting Trading PLC',
+  '/enquire/new': 'New Enquiry | Origin & Everlasting Trading PLC',
+  '/admin/login': 'Admin Sign In | Origin & Everlasting Trading PLC',
+  '/admin': 'Admin Dashboard | Origin & Everlasting Trading PLC',
 };
 
-export const AppContent: React.FC = () => {
-  const location = useLocation();
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
-  const [consultingSlots, setConsultingSlots] = useState<ConsultingSlot[]>(initialConsultingSlots);
+function RouteEffects() {
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [location.pathname]);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    const title =
+      ROUTE_TITLES[pathname] ||
+      (pathname.startsWith('/admin')
+        ? 'Admin Portal | Origin & Everlasting Trading PLC'
+        : pathname.startsWith('/garment/shop/')
+          ? 'Product Details | B-VIBE Garment'
+          : pathname.startsWith('/digital/portfolio/')
+            ? 'Case Study | Tx Digital Agency'
+            : pathname.startsWith('/consulting/resources/')
+              ? 'Resource | Strategic Consulting'
+              : pathname.startsWith('/payment/instructions/')
+                ? 'Payment Instructions | Origin & Everlasting Trading PLC'
+                : 'Origin & Everlasting Trading PLC');
+    document.title = title;
+  }, [pathname]);
 
-  const handleAddToCart = (product: Product, size: string, color: { name: string; hex: string }) => {
-    setCart(prev => {
-      const existingIdx = prev.findIndex(
-        i => i.product.id === product.id && i.selectedSize === size && i.selectedColor.name === color.name
-      );
-      if (existingIdx > -1) {
-        const updated = [...prev];
-        updated[existingIdx].quantity += 1;
-        return updated;
-      }
-      return [...prev, { product, quantity: 1, selectedSize: size, selectedColor: color }];
-    });
-  };
+  return null;
+}
 
-  const handleUpdateQuantity = (index: number, qty: number) => {
-    setCart(prev => {
-      const updated = [...prev];
-      updated[index].quantity = qty;
-      return updated;
-    });
-  };
-
-  const handleRemoveItem = (index: number) => {
-    setCart(prev => prev.filter((_, i) => i !== index));
-  };
-
-  const handleSlotBooked = () => {
-    // Refresh slots if needed
-  };
-
+function PageFallback() {
   return (
-    <div className="min-h-screen bg-[#080A0F] text-[#F4F1EC] font-jakarta flex flex-col justify-between">
-      
-      {/* Navigation Bar */}
-      <CorporateNav cartCount={cart.reduce((sum, item) => sum + item.quantity, 0)} />
-
-      {/* Main App Routes with Fade-in Page Transition */}
-      <div className="flex-1">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: 'easeInOut' }}
-          >
-            <Routes location={location}>
-              {/* Corporate Routes */}
-              <Route path="/" element={<HomePage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/divisions" element={<DivisionsPage />} />
-              <Route path="/media" element={<MediaLibraryPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-
-              {/* Garment Division Routes */}
-              <Route
-                path="/garment"
-                element={
-                  <GarmentHome
-                    products={initialProducts}
-                    onAddToCart={handleAddToCart}
-                    onQuickView={setQuickViewProduct}
-                  />
-                }
-              />
-              <Route
-                path="/garment/shop"
-                element={
-                  <GarmentShop
-                    products={initialProducts}
-                    onAddToCart={handleAddToCart}
-                    onQuickView={setQuickViewProduct}
-                  />
-                }
-              />
-              <Route
-                path="/garment/shop/:slug"
-                element={
-                  <GarmentProductDetail
-                    products={initialProducts}
-                    onAddToCart={handleAddToCart}
-                  />
-                }
-              />
-              <Route path="/garment/wholesale" element={<GarmentWholesale />} />
-              <Route path="/garment/lookbook" element={<GarmentLookbook />} />
-              <Route
-                path="/garment/cart"
-                element={<GarmentCart items={cart} onClearCart={() => setCart([])} />}
-              />
-
-              {/* Digital Agency Routes */}
-              <Route path="/digital" element={<DigitalHome caseStudies={initialCaseStudies} />} />
-              <Route path="/digital/portfolio" element={<DigitalPortfolio caseStudies={initialCaseStudies} />} />
-              <Route path="/digital/portfolio/:slug" element={<DigitalCaseStudyDetail caseStudies={initialCaseStudies} />} />
-              <Route path="/digital/packages" element={<DigitalPackages />} />
-              <Route path="/digital/services" element={<DigitalServices />} />
-
-              {/* Strategic Consulting Routes */}
-              <Route
-                path="/consulting"
-                element={
-                  <ConsultingHome
-                    slots={consultingSlots}
-                    resources={initialResources}
-                    onSlotBooked={handleSlotBooked}
-                  />
-                }
-              />
-              <Route
-                path="/consulting/book"
-                element={
-                  <ConsultingBook
-                    slots={consultingSlots}
-                    onSlotBooked={handleSlotBooked}
-                  />
-                }
-              />
-              <Route path="/consulting/resources" element={<ConsultingResources resources={initialResources} />} />
-              <Route
-                path="/consulting/resources/:slug"
-                element={<ConsultingResourceDetail resources={initialResources} />}
-              />
-              <Route path="/consulting/insights" element={<ConsultingInsights />} />
-            </Routes>
-          </motion.div>
-        </AnimatePresence>
+    <div className="min-h-[60vh] flex items-center justify-center bg-[#080A0F] text-[#C8961E]">
+      <div className="flex flex-col items-center gap-3">
+        <Loader2 className="w-7 h-7 animate-spin" />
+        <span className="text-xs uppercase tracking-[0.2em] text-[#8A9AAF]">Loading…</span>
       </div>
-
-      {/* Corporate Footer */}
-      <CorporateFooter />
-
-      {/* Floating AI Chat Assistant */}
-      <AIChat />
-
-      {/* Quick View Modal */}
-      <QuickViewModal
-        product={quickViewProduct}
-        onClose={() => setQuickViewProduct(null)}
-        onAddToCart={handleAddToCart}
-      />
     </div>
   );
-};
+}
 
 export function App() {
   return (
-    <ThemeProvider>
-      <BrowserRouter>
-        <AppContent />
-      </BrowserRouter>
-    </ThemeProvider>
+    <BrowserRouter>
+      <AuthProvider>
+        <OrderEnquiryProvider>
+          <ThemeProvider>
+            <CartProvider>
+              <RouteEffects />
+              <CorporateNav />
+              <div className="flex-1">
+                <ErrorBoundary>
+                  <Suspense fallback={<PageFallback />}>
+                    <Routes>
+                      {/* Corporate */}
+                      <Route path="/" element={<HomePage />} />
+                      <Route path="/about" element={<AboutPage />} />
+                      <Route path="/divisions" element={<DivisionsPage />} />
+                      <Route path="/media" element={<MediaPage />} />
+                      <Route path="/contact" element={<ContactPage />} />
+                      <Route path="/branding" element={<BrandingHome />} />
+                      <Route path="/training" element={<Navigate to="/consulting" replace />} />
+
+                      {/* B-VIBE Garment */}
+                      <Route path="/garment" element={<GarmentHomePage />} />
+                      <Route path="/garment/shop" element={<GarmentShopPage />} />
+                      <Route path="/garment/shop/:slug" element={<GarmentProductDetailPage />} />
+                      <Route path="/garment/wholesale" element={<GarmentWholesale />} />
+                      <Route path="/garment/lookbook" element={<GarmentLookbook />} />
+                      <Route path="/garment/cart" element={<GarmentCart />} />
+
+                      {/* Tx Digital Agency */}
+                      <Route path="/digital" element={<DigitalHomePage />} />
+                      <Route path="/digital/portfolio" element={<DigitalPortfolioPage />} />
+                      <Route path="/digital/portfolio/:slug" element={<DigitalCaseStudyDetailPage />} />
+                      <Route path="/digital/packages" element={<DigitalPackages />} />
+                      <Route path="/digital/services" element={<DigitalServices />} />
+
+                      {/* Strategic Consulting & Training */}
+                      <Route path="/consulting" element={<ConsultingHomePage />} />
+                      <Route path="/consulting/book" element={<ConsultingBookPage />} />
+                      <Route path="/consulting/resources" element={<ConsultingResourcesPage />} />
+                      <Route path="/consulting/resources/:slug" element={<ConsultingResourceDetailPage />} />
+                      <Route path="/consulting/insights" element={<ConsultingInsights />} />
+
+                      {/* Auth & Account */}
+                      <Route path="/login" element={<LoginPage />} />
+                      <Route path="/signup" element={<SignupPage />} />
+                      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                      <Route path="/auth/verify-email" element={<VerifyEmailPage />} />
+                      <Route path="/account" element={<AccountPage />} />
+                      <Route path="/order/new" element={<OrderNewPage />} />
+                      <Route path="/enquire/new" element={<EnquireNewPage />} />
+                      <Route path="/payment/instructions/:id" element={<PaymentInstructionsPage />} />
+
+                      {/* Admin Portal */}
+                      <Route path="/admin" element={<AdminLayout />}>
+                        <Route index element={<AdminDashboardPage />} />
+                        <Route path="login" element={<AdminLoginPage />} />
+                        <Route path="orders" element={<AdminOrdersPage />} />
+                        <Route path="enquiries" element={<AdminEnquiriesPage />} />
+                        <Route path="payments" element={<AdminPaymentsPage />} />
+                        <Route path="content" element={<AdminContentPage />} />
+                        <Route path="accounts" element={<AdminAccountsPage />} />
+                        <Route path="staff" element={<AdminStaffPage />} />
+                      </Route>
+
+                      {/* 404 */}
+                      <Route path="*" element={<NotFoundPage />} />
+                    </Routes>
+                  </Suspense>
+                </ErrorBoundary>
+              </div>
+              <CorporateFooter />
+              <AIChat />
+            </CartProvider>
+          </ThemeProvider>
+        </OrderEnquiryProvider>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
 

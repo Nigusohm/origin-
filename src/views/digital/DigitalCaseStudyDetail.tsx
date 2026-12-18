@@ -1,8 +1,7 @@
-'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import Link from '@/components/shared/Link';
+import Image from '@/components/shared/Image';
 import { ArrowLeft } from 'lucide-react';
 import { initialCaseStudies } from '@/data/mockData';
 import { CaseStudy } from '@/types';

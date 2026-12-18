@@ -1,7 +1,6 @@
-'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/shared/Link';
 import {
   Sparkles, ArrowRight, CheckCircle2, MessageSquare,
   Loader2, Package, Star, Layers, Palette, Target, Megaphone,

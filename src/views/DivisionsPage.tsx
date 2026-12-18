@@ -1,7 +1,6 @@
-'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/shared/Link';
 import { Shirt, Sparkles, Building2, GraduationCap } from 'lucide-react';
 import { TripleBarDivider } from '@/components/corporate/TripleBarDivider';
 

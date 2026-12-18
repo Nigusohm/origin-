@@ -1,7 +1,6 @@
-'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/shared/Link';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import { CaseStudyCard } from '@/components/digital/CaseStudyCard';
 import { ServiceConfigurator } from '@/components/digital/ServiceConfigurator';

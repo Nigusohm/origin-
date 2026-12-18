@@ -1,8 +1,7 @@
-'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import Link from '@/components/shared/Link';
+import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -20,7 +19,7 @@ const configuratorModalSchema = z.object({
 type ConfiguratorModalData = z.infer<typeof configuratorModalSchema>;
 
 export const ServiceConfigurator: React.FC = () => {
-  const router = useRouter();
+  const navigate = useNavigate();
   const { user } = useAuth();
   const { createEnquiry } = useOrderEnquiry();
 
@@ -114,9 +113,9 @@ export const ServiceConfigurator: React.FC = () => {
     const enquireUrl = `/enquire/new?title=${encodeURIComponent(title)}&division=digital`;
 
     if (!user) {
-      router.push(`/login?returnUrl=${encodeURIComponent(enquireUrl)}`);
+      navigate(`/login?returnUrl=${encodeURIComponent(enquireUrl)}`);
     } else {
-      router.push(enquireUrl);
+      navigate(enquireUrl);
     }
   };
 
@@ -139,7 +138,7 @@ export const ServiceConfigurator: React.FC = () => {
     setTimeout(() => {
       setShowModal(false);
       setSubmitted(false);
-      router.push('/account?tab=enquiries');
+      navigate('/account?tab=enquiries');
     }, 2000);
   };
 

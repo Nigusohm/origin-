@@ -1,4 +1,3 @@
-'use client';
 
 import React from 'react';
 import { WholesaleForm } from '@/components/garment/WholesaleForm';

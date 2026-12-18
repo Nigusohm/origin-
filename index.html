@@ -3,14 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Origin & Everlasting Trading PLC — Corporate Enterprise</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+Ethiopic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Origin &amp; Everlasting Trading PLC | Multidisciplinary Ethiopian Enterprise</title>
+    <meta
+      name="description"
+      content="Premier Ethiopian conglomerate advancing cultural textile craftsmanship (B-VIBE Garment), digital brand transformation (Tx Agency), strategic business advisory, and branding across East Africa."
+    />
+    <meta
+      name="keywords"
+      content="Ethiopia, Addis Ababa, Garment Manufacturing, Traditional Habesha, Digital Marketing Agency, Management Consulting, B2B Wholesale, Branding"
+    />
+    <meta name="theme-color" content="#080A0F" />
+    <meta property="og:title" content="Origin &amp; Everlasting Trading PLC" />
+    <meta
+      property="og:description"
+      content="Multidisciplinary Ethiopian enterprise uniting B-VIBE Garment, Tx Digital Agency, Strategic Consulting, and Branding &amp; Promotion."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+Ethiopic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('oe_theme_mode');
+          var root = document.documentElement;
+          if (mode === 'light') {
+            root.classList.add('light-mode');
+            root.classList.remove('dark-mode', 'dark');
+          } else {
+            root.classList.add('dark-mode', 'dark');
+            root.classList.remove('light-mode');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#080A0F] text-[#F4F1EC] antialiased selection:bg-[#C8961E] selection:text-[#080A0F]">
+  <body class="bg-[#080A0F] text-[#F4F1EC] min-h-screen flex flex-col font-jakarta antialiased selection:bg-[#C8961E] selection:text-black">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

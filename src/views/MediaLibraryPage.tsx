@@ -1,7 +1,6 @@
-'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/shared/Image';
 import { Eye, X, Download, Sparkles } from 'lucide-react';
 import { initialMediaAssets } from '@/data/mockData';
 import { MediaAsset } from '@/types';

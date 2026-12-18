@@ -1,4 +1,3 @@
-'use client';
 
 import React from 'react';
 import { BarChart3, PieChart } from 'lucide-react';

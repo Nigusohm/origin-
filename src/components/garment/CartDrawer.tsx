@@ -1,7 +1,6 @@
-'use client';
 
 import React from 'react';
-import Image from 'next/image';
+import Image from '@/components/shared/Image';
 import { ShoppingBag, X, Trash2, ArrowRight, ShieldCheck } from 'lucide-react';
 import { CartItem } from '@/types';
 import { motion, AnimatePresence } from 'framer-motion';

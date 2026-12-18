@@ -1,4 +1,3 @@
-'use client';
 
 import React from 'react';
 import { Sparkles, Megaphone, Video, Share2, Cpu, LineChart } from 'lucide-react';

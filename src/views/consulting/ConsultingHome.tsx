@@ -1,7 +1,6 @@
-'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/shared/Link';
 import { Building2, Calendar, ArrowRight, GraduationCap, Loader2, CheckCircle2, MessageSquare } from 'lucide-react';
 import { BookingCalendar } from '@/components/consulting/BookingCalendar';
 import { ResourceCard } from '@/components/consulting/ResourceCard';

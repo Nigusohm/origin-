@@ -1,7 +1,6 @@
-'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { usePathname } from 'next/navigation';
+import { useLocation } from 'react-router-dom';
 import { useChat } from '@ai-sdk/react';
 import { X, Send, Bot, Sparkles, User } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -9,7 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 export const AIChat: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const pathname = usePathname();
+  const { pathname } = useLocation();
 
   const getDivisionContext = () => {
     if (pathname?.startsWith('/garment')) return 'B-VIBE Garment Manufacturing & E-Commerce';

@@ -1,7 +1,6 @@
-'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/shared/Link';
 import {
   GraduationCap, Award, Briefcase, Cpu, BookOpen,
   ArrowRight, CheckCircle2, MessageSquare, Sparkles, Loader2,

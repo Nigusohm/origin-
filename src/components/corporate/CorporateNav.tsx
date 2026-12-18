@@ -1,8 +1,7 @@
-'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import Link from '@/components/shared/Link';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Shirt, Sparkles, Building2, GraduationCap, Globe, Menu, X, ShoppingBag, Sun, Moon, User as UserIcon, LogOut, CheckCircle, Shield, AlertTriangle } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { useCart } from '@/context/CartContext';
@@ -11,8 +10,8 @@ import { useAuth } from '@/context/AuthContext';
 export const CorporateNav: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const pathname = usePathname();
-  const router = useRouter();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
   const { cartCount, setIsCartOpen } = useCart();
   const { user, logout, verifyEmail } = useAuth();
@@ -46,7 +45,7 @@ export const CorporateNav: React.FC = () => {
               Your email (<strong>{user.email}</strong>) requires verification. Please confirm your inbox or click verify.
             </span>
             <button
-              onClick={() => router.push(`/auth/verify-email?email=${encodeURIComponent(user.email)}`)}
+              onClick={() => navigate(`/auth/verify-email?email=${encodeURIComponent(user.email)}`)}
               className="ml-auto px-3 py-1 bg-[#080A0F] text-[#C8961E] rounded-md font-bold uppercase text-[10px] hover:bg-black transition-all shrink-0"
             >
               Verify Email Now

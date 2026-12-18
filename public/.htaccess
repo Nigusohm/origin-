@@ -1,0 +1,40 @@
+# Apache configuration for optional pure-static cPanel deployment (public_html)
+# When deploying via cPanel Node.js Selector (app.js), app.js handles SPA fallback,
+# compression, caching, security headers, and /api proxying directly.
+
+Options -MultiViews -Indexes
+RewriteEngine On
+
+# Force HTTPS when not already encrypted (uncomment if cPanel SSL is active and not forced globally)
+# RewriteCond %{HTTPS} !=on
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Serve existing files and directories directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Never rewrite /api requests to index.html
+RewriteRule ^api/ - [L]
+
+# Fallback all other client-side routes to index.html
+RewriteRule ^ index.html [L]
+
+# Gzip compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml font/woff2
+</IfModule>
+
+# Long-term immutable cache for hashed assets, no-cache for HTML
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|svg|png|jpg|jpeg|webp|avif|gif|ico|woff|woff2|ttf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>

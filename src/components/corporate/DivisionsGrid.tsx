@@ -1,8 +1,7 @@
-'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import Link from '@/components/shared/Link';
+import Image from '@/components/shared/Image';
 import { Shirt, Sparkles, Building2, GraduationCap, CheckCircle2, Cpu, Layers } from 'lucide-react';
 import { AnimatedSection } from '../shared/AnimatedSection';
 

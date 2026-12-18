@@ -1,7 +1,6 @@
-'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/shared/Link';
 import { Shirt, ArrowRight } from 'lucide-react';
 import { ProductCard } from '@/components/garment/ProductCard';
 import { LookbookSlider } from '@/components/garment/LookbookSlider';

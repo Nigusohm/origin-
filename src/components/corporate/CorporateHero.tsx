@@ -1,7 +1,6 @@
-'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/shared/Link';
 import { ArrowRight, Shirt, Sparkles, Building2, Globe } from 'lucide-react';
 import { TripleBarDivider } from './TripleBarDivider';
 import { motion } from 'framer-motion';

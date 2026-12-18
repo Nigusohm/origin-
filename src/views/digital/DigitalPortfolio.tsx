@@ -1,4 +1,3 @@
-'use client';
 
 import React from 'react';
 import { CaseStudyCard } from '@/components/digital/CaseStudyCard';

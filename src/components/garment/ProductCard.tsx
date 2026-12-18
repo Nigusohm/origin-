@@ -1,8 +1,7 @@
-'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import Link from '@/components/shared/Link';
+import Image from '@/components/shared/Image';
 import { ShoppingBag, Eye, ArrowRight } from 'lucide-react';
 import { Product } from '@/types';
 import { useCart } from '@/context/CartContext';

@@ -1,7 +1,6 @@
-'use client';
 
 import React, { useState, useRef } from 'react';
-import Image from 'next/image';
+import Image from '@/components/shared/Image';
 import { Sliders } from 'lucide-react';
 
 interface BeforeAfterSliderProps {

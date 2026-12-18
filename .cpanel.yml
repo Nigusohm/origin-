@@ -1,10 +1,14 @@
 ---
 deployment:
   tasks:
-    - export NODE_ENV=production
-    - source /home/originev/nodevenv/repositories/origin-fresh/20/bin/activate
-    - cd /home/originev/repositories/origin-fresh
-    - npm install
-    - npm run build
-    - mkdir -p tmp
-    - touch tmp/restart.txt
+    # Matches the existing origin-fresh app root. Select Node 22 in cPanel
+    # first, and adjust these two paths if the application root changes.
+    # One shell preserves activation and stops before restart on any failure.
+    - >-
+      /bin/bash -c 'set -e;
+      source /home/originev/nodevenv/repositories/origin-fresh/22/bin/activate;
+      cd /home/originev/repositories/origin-fresh;
+      npm ci --include=dev --no-audit --no-fund;
+      npm run build;
+      mkdir -p tmp;
+      touch tmp/restart.txt'
