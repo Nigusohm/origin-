@@ -22,7 +22,7 @@ export default function AdminLayout() {
 
 
 
-const PUBLIC_ADMIN_PATHS = ['/admin/login'];
+const PUBLIC_ADMIN_PATHS = ['/admin/login', '/admin/accept-invite'];
 const isPublicAdminPath = PUBLIC_ADMIN_PATHS.includes(pathname);
 
 if (isPublicAdminPath) {

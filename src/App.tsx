@@ -46,6 +46,7 @@ const ConsultingInsights = lazy(() => import('@/views/consulting/ConsultingInsig
 const LoginPage = lazy(() => import('@/pages/auth/LoginPage'));
 const SignupPage = lazy(() => import('@/pages/auth/SignupPage'));
 const ForgotPasswordPage = lazy(() => import('@/pages/auth/ForgotPasswordPage'));
+const ResetPasswordPage = lazy(() => import('@/pages/auth/ResetPasswordPage'));
 const VerifyEmailPage = lazy(() => import('@/pages/auth/VerifyEmailPage'));
 const AccountPage = lazy(() => import('@/pages/AccountPage'));
 const OrderNewPage = lazy(() => import('@/pages/OrderNewPage'));
@@ -55,6 +56,7 @@ const PaymentInstructionsPage = lazy(() => import('@/pages/PaymentInstructionsPa
 // Lazy-loaded Admin Portal
 const AdminLayout = lazy(() => import('@/pages/admin/AdminLayout'));
 const AdminLoginPage = lazy(() => import('@/pages/admin/AdminLoginPage'));
+const AdminAcceptInvitePage = lazy(() => import('@/pages/admin/AdminAcceptInvitePage'));
 const AdminDashboardPage = lazy(() => import('@/pages/admin/AdminDashboardPage'));
 const AdminOrdersPage = lazy(() => import('@/pages/admin/AdminOrdersPage'));
 const AdminEnquiriesPage = lazy(() => import('@/pages/admin/AdminEnquiriesPage'));
@@ -89,6 +91,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/login': 'Sign In | Origin & Everlasting Trading PLC',
   '/signup': 'Create Account | Origin & Everlasting Trading PLC',
   '/forgot-password': 'Reset Password | Origin & Everlasting Trading PLC',
+  '/auth/reset-password': 'Set New Password | Origin & Everlasting Trading PLC',
   '/auth/verify-email': 'Verify Email | Origin & Everlasting Trading PLC',
   '/account': 'My Account | Origin & Everlasting Trading PLC',
   '/order/new': 'New Order | Origin & Everlasting Trading PLC',
@@ -180,6 +183,7 @@ export function App() {
                       <Route path="/login" element={<LoginPage />} />
                       <Route path="/signup" element={<SignupPage />} />
                       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                      <Route path="/auth/reset-password" element={<ResetPasswordPage />} />
                       <Route path="/auth/verify-email" element={<VerifyEmailPage />} />
                       <Route path="/account" element={<AccountPage />} />
                       <Route path="/order/new" element={<OrderNewPage />} />
@@ -190,8 +194,10 @@ export function App() {
                       <Route path="/admin" element={<AdminLayout />}>
                         <Route index element={<AdminDashboardPage />} />
                         <Route path="login" element={<AdminLoginPage />} />
+                        <Route path="accept-invite" element={<AdminAcceptInvitePage />} />
                         <Route path="orders" element={<AdminOrdersPage />} />
                         <Route path="enquiries" element={<AdminEnquiriesPage />} />
+                        <Route path="enquiries/:id" element={<AdminEnquiriesPage />} />
                         <Route path="payments" element={<AdminPaymentsPage />} />
                         <Route path="content" element={<AdminContentPage />} />
                         <Route path="accounts" element={<AdminAccountsPage />} />
