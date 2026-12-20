@@ -71,6 +71,10 @@
     transition: background-color 160ms ease-out, color 160ms ease-out;
   }
 
+  img {
+    max-width: 100%;
+  }
+
   .font-cormorant {
     font-family: var(--font-cormorant), 'Cormorant Garamond', 'Cormorant', serif;
   }
@@ -747,3 +751,16 @@ a, button, input, select, textarea {
   background: rgba(255, 255, 255, 0.05);
 }
 .editor-command:hover { background: rgba(255, 255, 255, 0.12); }
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}

@@ -38,15 +38,17 @@ export const CorporateNav: React.FC = () => {
     <>
       {/* Email Verification Banner */}
       {user && !user.is_verified && (
-        <div className="bg-[#C8961E]/90 text-[#080A0F] px-4 py-2 text-xs font-bold flex items-center justify-between shadow-md">
-          <div className="flex items-center gap-2 max-w-7xl mx-auto w-full">
-            <AlertTriangle className="w-4 h-4 shrink-0" />
-            <span>
-              Your email (<strong>{user.email}</strong>) requires verification. Please confirm your inbox or click verify.
-            </span>
+        <div className="bg-[#C8961E]/90 text-[#080A0F] px-4 py-2 text-xs font-bold shadow-md">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 max-w-7xl mx-auto w-full">
+            <div className="flex items-start sm:items-center gap-2 min-w-0">
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 sm:mt-0" />
+              <span className="break-words">
+                Your email (<strong>{user.email}</strong>) requires verification. Please confirm your inbox or click verify.
+              </span>
+            </div>
             <button
               onClick={() => navigate(`/auth/verify-email?email=${encodeURIComponent(user.email)}`)}
-              className="ml-auto px-3 py-1 bg-[#080A0F] text-[#C8961E] rounded-md font-bold uppercase text-[10px] hover:bg-black transition-all shrink-0"
+              className="sm:ml-auto px-3 py-1.5 bg-[#080A0F] text-[#C8961E] rounded-md font-bold uppercase text-[10px] hover:bg-black transition-all shrink-0 w-fit"
             >
               Verify Email Now
             </button>
@@ -55,71 +57,74 @@ export const CorporateNav: React.FC = () => {
       )}
 
       <header className={`sticky top-0 z-50 backdrop-blur-md border-b transition-colors duration-300 ${navTheme[activeDivision]}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center gap-6">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-[64px] sm:h-[72px] flex items-center gap-2 xl:gap-6">
           
           {/* Corporate Brand Identity */}
           <Link href="/" className="flex items-center shrink-0 group py-1" aria-label="Origin & Everlasting Trading PLC Home">
             <img
-              src="/images/oe-logo.png"
+              src="/images/oe-logo.webp"
               alt="Origin & Everlasting Trading PLC"
               width={591}
               height={405}
-              className="h-11 sm:h-[52px] w-auto max-w-[160px] sm:max-w-none object-contain aspect-[591/405] drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)] group-hover:scale-105 transition-transform"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              className="h-10 sm:h-[48px] xl:h-[52px] w-auto max-w-[130px] sm:max-w-none object-contain aspect-[591/405] drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)] group-hover:scale-105 transition-transform"
             />
           </Link>
 
           {/* Division Switcher Desktop Bar */}
-          <nav className="hidden md:flex flex-1 justify-center items-center">
-            <div className="flex items-center gap-1 bg-white/5 dark:bg-[#111318]/80 p-1.5 rounded-full border border-white/10 shadow-inner">
+          <nav className="hidden lg:flex flex-1 justify-center items-center min-w-0">
+            <div className="flex items-center gap-0.5 xl:gap-1 bg-white/5 dark:bg-[#111318]/80 p-1 xl:p-1.5 rounded-full border border-white/10 shadow-inner max-w-full overflow-x-auto no-scrollbar">
             <Link
               href="/"
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold leading-none transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-full text-[11px] xl:text-xs font-semibold leading-none whitespace-nowrap transition-all ${
                 activeDivision === 'corporate'
                   ? 'bg-[#C8961E] text-[#080A0F] shadow-sm font-bold'
                   : 'text-[#8A9AAF] hover:text-[#F4F1EC]'
               }`}
             >
-              <Globe className="w-3.5 h-3.5" /> Corporate HQ
+              <Globe className="w-3.5 h-3.5 shrink-0" /> HQ
             </Link>
             <Link
               href="/garment"
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold leading-none transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-full text-[11px] xl:text-xs font-semibold leading-none whitespace-nowrap transition-all ${
                 activeDivision === 'bvibe'
                   ? 'bg-[#C84B1A] text-white shadow-sm font-bold'
                   : 'text-[#8A9AAF] hover:text-[#F4F1EC]'
               }`}
             >
-              <Shirt className="w-3.5 h-3.5 text-[#C84B1A]" /> B-VIBE Garment
+              <Shirt className="w-3.5 h-3.5 shrink-0 text-[#C84B1A]" /> B-VIBE
             </Link>
             <Link
               href="/digital"
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold leading-none transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-full text-[11px] xl:text-xs font-semibold leading-none whitespace-nowrap transition-all ${
                 activeDivision === 'tx'
                   ? 'bg-[#2563EB] text-white shadow-sm font-bold'
                   : 'text-[#8A9AAF] hover:text-[#F4F1EC]'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" /> Tˣ Digital
+              <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#2563EB]" /> Tˣ Digital
             </Link>
             <Link
               href="/consulting"
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold leading-none transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-full text-[11px] xl:text-xs font-semibold leading-none whitespace-nowrap transition-all ${
                 activeDivision === 'consulting'
                   ? 'bg-[#1E3A5F] text-[#F4F1EC] shadow-sm font-bold border border-[#C8961E]'
                   : 'text-[#8A9AAF] hover:text-[#F4F1EC]'
               }`}
             >
-              <Building2 className="w-3.5 h-3.5 text-[#C8961E]" /> Consulting
+              <Building2 className="w-3.5 h-3.5 shrink-0 text-[#C8961E]" /> Consulting
             </Link>
             <Link
               href="/branding"
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold leading-none transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-full text-[11px] xl:text-xs font-semibold leading-none whitespace-nowrap transition-all ${
                 activeDivision === 'branding'
                   ? 'bg-[#06D6A0] text-[#080A0F] shadow-sm font-bold'
                   : 'text-[#8A9AAF] hover:text-[#F4F1EC]'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#06D6A0]" /> Branding
+              <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#06D6A0]" /> Branding
             </Link>
             </div>
           </nav>
@@ -158,7 +163,7 @@ export const CorporateNav: React.FC = () => {
                   <span className="text-xs font-bold text-[#F4F1EC] max-w-[100px] truncate">{user.name}</span>
                   <div className="w-7 h-7 rounded-full bg-[#C8961E] text-[#080A0F] font-bold text-xs flex items-center justify-center overflow-hidden">
                     {user.avatar ? (
-                      <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
+                      <img src={user.avatar} alt={user.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     ) : (
                       user.name[0]
                     )}
@@ -208,18 +213,27 @@ export const CorporateNav: React.FC = () => {
             ) : (
               <Link
                 href="/login"
-                className="flex items-center gap-2 px-6 py-2.5 bg-[#C8961E] text-[#080A0F] rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-[#B8851A] transition-all shadow-lg shadow-[#C8961E]/20 whitespace-nowrap"
+                className="flex items-center gap-2 px-4 xl:px-6 py-2.5 bg-[#C8961E] text-[#080A0F] rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-[#B8851A] transition-all shadow-lg shadow-[#C8961E]/20 whitespace-nowrap"
               >
-                <UserIcon className="w-3.5 h-3.5" /> Sign In / Account
+                <UserIcon className="w-3.5 h-3.5" /> Sign In
               </Link>
             )}
           </div>
 
-          {/* Mobile Controls */}
-          <div className="flex items-center gap-2 lg:hidden">
+          {/* Mobile & Tablet Controls */}
+          <div className="flex items-center gap-2 lg:hidden ml-auto shrink-0">
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-lg bg-[#111318] border border-white/10 text-[#C8961E]"
+              aria-label="Toggle Theme"
+              title="Toggle Theme"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4 text-[#2563EB]" />}
+            </button>
             <button
               onClick={() => setIsCartOpen(true)}
               className="p-2 rounded-lg bg-white/5 text-[#F4F1EC] relative"
+              aria-label="Open Cart"
             >
               <ShoppingBag className="w-5 h-5" />
               {cartCount > 0 && (
@@ -231,6 +245,7 @@ export const CorporateNav: React.FC = () => {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-lg text-[#F4F1EC] hover:bg-white/10"
+              aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>

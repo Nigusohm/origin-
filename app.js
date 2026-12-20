@@ -382,11 +382,14 @@ function start() {
 
       if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
         const isHashedAsset = pathname.startsWith('/assets/');
+        const isImageAsset = pathname.startsWith('/images/');
         const cacheControl = isHashedAsset
           ? 'public, max-age=31536000, immutable'
-          : pathname.endsWith('.html')
-            ? 'no-cache, no-store, must-revalidate'
-            : 'public, max-age=86400';
+          : isImageAsset
+            ? 'public, max-age=2592000, stale-while-revalidate=86400'
+            : pathname.endsWith('.html')
+              ? 'no-cache, no-store, must-revalidate'
+              : 'public, max-age=86400';
         serveStaticFile(req, res, filePath, cacheControl);
         return;
       }

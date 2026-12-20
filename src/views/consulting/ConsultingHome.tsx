@@ -82,14 +82,19 @@ export const ConsultingHome: React.FC<ConsultingHomeProps> = ({
     <main data-division="consulting" className="bg-[#080A0F] text-[#F0EDE8] min-h-screen">
       
       {/* Consulting Hero */}
-      <section className="relative min-h-[85vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-12 pb-20 bg-gradient-to-b from-[#080A0F] via-[#0C1420] to-[#080A0F] overflow-hidden">
+      <section className="relative min-h-[70vh] sm:min-h-[82vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-14 sm:pb-20 bg-gradient-to-b from-[#080A0F] via-[#0C1420] to-[#080A0F] overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(#C8961E_1px,transparent_1px)] [background-size:24px_24px] opacity-15" />
 
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
+        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-5 sm:space-y-6">
           <div className="mx-auto w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#F8F7F4] border-2 border-[#C8961E]/50 p-2.5 shadow-2xl shadow-[#C8961E]/20 flex items-center justify-center">
             <img
-              src="/images/consulting-logo.jpg"
+              src="/images/consulting-logo.webp"
               alt="Strategic Consulting & Training Division Logo"
+              width={466}
+              height={547}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
               className="w-full h-full object-contain"
             />
           </div>
@@ -107,16 +112,16 @@ export const ConsultingHome: React.FC<ConsultingHomeProps> = ({
             We partner with corporate boards, financial institutions, and international development agencies to build resilient operating models, integrate AI automation, and scale cross-border operations.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-4">
             <Link
               href="/consulting/book"
-              className="px-8 py-3.5 bg-[#C8961E] text-[#080A0F] rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-[#C8961E]/90 shadow-xl flex items-center gap-2"
+              className="px-8 py-3.5 bg-[#C8961E] text-[#080A0F] rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-[#C8961E]/90 shadow-xl flex items-center justify-center gap-2"
             >
               Book Executive Session <Calendar className="w-4 h-4" />
             </Link>
             <Link
               href="/consulting/resources"
-              className="px-8 py-3.5 border border-[#C8961E]/40 text-[#F0EDE8] rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-white/5 transition-colors"
+              className="px-8 py-3.5 border border-[#C8961E]/40 text-[#F0EDE8] rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-white/5 transition-colors text-center"
             >
               Explore Knowledge Base
             </Link>
@@ -131,7 +136,7 @@ export const ConsultingHome: React.FC<ConsultingHomeProps> = ({
 
       {/* Knowledge Base Resources Grid */}
       <section className="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span className="text-xs uppercase font-bold tracking-[0.2em] text-[#C8961E]">Executive Knowledge Vault</span>
             <h2 className="text-2xl sm:text-4xl font-cormorant font-bold text-[#F0EDE8] mt-1">Featured Briefings & Whitepapers</h2>
@@ -180,6 +185,8 @@ export const ConsultingHome: React.FC<ConsultingHomeProps> = ({
                     <img
                       src={prog.image_url}
                       alt={prog.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#111318]/80 to-transparent" />

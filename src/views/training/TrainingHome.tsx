@@ -109,7 +109,7 @@ export const TrainingHome: React.FC = () => {
       className="bg-[#080A0F] text-[#F4F1EC] min-h-screen font-jakarta transition-colors duration-200"
     >
       {/* ── Hero Section (Unchanged) ────────────────────────────────────────── */}
-      <section className="relative min-h-[80vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-12 pb-20 bg-gradient-to-b from-[#080A0F] via-[#0A1A17] to-[#080A0F] overflow-hidden">
+      <section className="relative min-h-[70vh] sm:min-h-[80vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-14 sm:pb-20 bg-gradient-to-b from-[#080A0F] via-[#0A1A17] to-[#080A0F] overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(#06D6A0_1px,transparent_1px)] [background-size:24px_24px] opacity-15" />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
@@ -127,7 +127,7 @@ export const TrainingHome: React.FC = () => {
             workshops designed to build sustainable capacity for enterprises and institutions.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-4">
             <Link
               href="/enquire/new?title=Custom+Corporate+Training+Program&division=training"
               className="px-8 py-4 bg-[#06D6A0] hover:bg-[#059669] text-[#080A0F] hover:text-white rounded-xl font-bold text-xs uppercase tracking-wider shadow-xl shadow-emerald-500/10 hover:shadow-emerald-500/25 flex items-center gap-2 transition-all active:scale-[0.98]"
@@ -301,6 +301,8 @@ export const TrainingHome: React.FC = () => {
                         <img
                           src={pkg.image_url}
                           alt={pkg.title}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       </div>
@@ -399,6 +401,8 @@ export const TrainingHome: React.FC = () => {
                         <img
                           src={image}
                           alt={displayTitle}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                         {cs.category && (

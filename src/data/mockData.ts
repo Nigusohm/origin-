@@ -110,9 +110,9 @@ export const INITIAL_CASE_STUDIES: CaseStudy[] = [
     is_confidential: false,
     category: 'brand-identity',
     campaign_type: ['Brand Identity', 'Social Media', '360° Omnichannel'],
-    cover_image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&q=90&w=1600',
-    before_image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=90&w=1600',
-    after_image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&q=90&w=1600',
+    cover_image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&q=75&w=1000',
+    before_image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=75&w=1000',
+    after_image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&q=75&w=1000',
     brief: 'A complete modernization of retail touchpoints, digital creative assets, and youth-targeted TikTok/Telegram campaigns across major Ethiopian urban hubs.',
     process: [
       { phase: '01 Strategy', title: 'Youth Market Audit', description: 'Audited digital consumption habits across 25,000 Telegram channel subscribers in Addis Ababa & Hawassa.' },
@@ -125,8 +125,8 @@ export const INITIAL_CASE_STUDIES: CaseStudy[] = [
       { label: 'App Installs Generated', value: '185,000', suffix: 'users' }
     ],
     collateral: [
-      'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=90&w=1200',
-      'https://images.unsplash.com/photo-1600508774634-4e11d34730e2?auto=format&fit=crop&q=90&w=1200'
+      'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=75&w=900',
+      'https://images.unsplash.com/photo-1600508774634-4e11d34730e2?auto=format&fit=crop&q=75&w=900'
     ],
     testimonial: {
       quote: 'Tx Digital transformed our digital presence overnight. Their deep understanding of East African youth culture paired with AI performance tracking gave us unprecedented ROI.',
@@ -143,9 +143,9 @@ export const INITIAL_CASE_STUDIES: CaseStudy[] = [
     is_confidential: false,
     category: 'performance',
     campaign_type: ['Performance Marketing', 'AI Asset Generation', 'Lead Capture'],
-    cover_image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&q=90&w=1600',
-    before_image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=90&w=1600',
-    after_image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=90&w=1600',
+    cover_image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&q=75&w=1000',
+    before_image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=75&w=1000',
+    after_image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=75&w=1000',
     brief: 'Optimized high-net-worth investor acquisition using hyper-targeted Facebook and LinkedIn video campaigns localized in Amharic & English.',
     process: [
       { phase: '01 Targeting', title: 'Diaspora Segmentation', description: 'Mapped high-intent Ethiopian diaspora investors in North America and Europe.' },
@@ -157,7 +157,7 @@ export const INITIAL_CASE_STUDIES: CaseStudy[] = [
       { label: 'Capital Committed', value: '$12.5M', suffix: 'USD' }
     ],
     collateral: [
-      'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&q=90&w=1200'
+      'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&q=75&w=900'
     ],
     published_at: '2026-05-10'
   }

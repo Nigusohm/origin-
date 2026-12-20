@@ -538,7 +538,7 @@ export default function AdminContentPage() {
               <ImagePlus className="w-4 h-4" /> Upload image (Cloudinary)
               <input type="file" accept="image/*" className="hidden" onChange={e => handleImage(e.target.files?.[0])} />
             </label>
-            {editing.image && <img src={editing.image} alt="Content upload preview" className="max-h-52 rounded-xl border border-white/10" />}
+            {editing.image && <img src={editing.image} alt="Content upload preview" loading="lazy" decoding="async" className="max-h-52 rounded-xl border border-white/10" />}
 
             <div className="flex flex-wrap justify-end gap-3">
               <button
@@ -578,7 +578,7 @@ export default function AdminContentPage() {
             <p className="text-sm text-slate-500 mt-2">
               Last edited by {previewing.updatedBy} on {readableDate(previewing.updatedAt)}
             </p>
-            {previewing.image && <img src={previewing.image} alt="Content preview" className="w-full rounded-2xl mt-6" />}
+            {previewing.image && <img src={previewing.image} alt="Content preview" loading="lazy" decoding="async" className="w-full rounded-2xl mt-6" />}
             <div
               className="mt-8 text-slate-700 leading-relaxed [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-6 [&_ul]:list-disc [&_ul]:pl-6"
               dangerouslySetInnerHTML={{ __html: previewing.body }}

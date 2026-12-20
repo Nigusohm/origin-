@@ -7,7 +7,7 @@ import { motion } from 'framer-motion';
 
 export const CorporateHero: React.FC = () => {
   return (
-    <section className="relative min-h-[90vh] flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 pt-12 pb-20 bg-[#080A0F] overflow-hidden">
+    <section className="relative min-h-[75vh] sm:min-h-[88vh] flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-14 sm:pb-20 bg-[#080A0F] overflow-hidden">
       
       {/* Background Particle Field - 12 Gold Floating Particles */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -39,11 +39,14 @@ export const CorporateHero: React.FC = () => {
           className="mx-auto mb-6 flex justify-center"
         >
           <img
-            src="/images/oe-logo.png"
+            src="/images/oe-logo.webp"
             alt="Origin & Everlasting Trading PLC Official Logo"
             width={591}
             height={405}
-            className="w-[230px] sm:w-[300px] md:w-[340px] max-w-[85vw] h-auto object-contain aspect-[591/405] drop-shadow-[0_14px_40px_rgba(200,150,30,0.28)]"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className="w-[210px] sm:w-[290px] md:w-[340px] max-w-[82vw] h-auto object-contain aspect-[591/405] drop-shadow-[0_14px_40px_rgba(200,150,30,0.28)]"
           />
         </motion.div>
 
@@ -101,9 +104,13 @@ export const CorporateHero: React.FC = () => {
               <div className="flex items-start justify-between mb-4">
                 <div className="h-12 flex items-center justify-start group-hover:scale-105 transition-transform">
                   <img
-                    src="/images/bvibe-logo.png"
+                    src="/images/bvibe-logo.webp"
                     alt="B-VIBE Garment Logo"
-                    className="h-11 w-auto object-contain drop-shadow-sm"
+                    width={640}
+                    height={361}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-10 sm:h-11 w-auto object-contain drop-shadow-sm"
                   />
                 </div>
                 <span className="text-[10px] font-black text-[#C84B1A]/50 tracking-[0.2em] uppercase">01</span>
@@ -141,8 +148,12 @@ export const CorporateHero: React.FC = () => {
               <div className="flex items-start justify-between mb-4">
                 <div className="w-16 h-12 rounded-xl bg-black border border-[#2563EB]/40 flex items-center justify-center group-hover:scale-105 transition-transform shadow-sm overflow-hidden">
                   <img
-                    src="/images/tx-logo.jpg"
+                    src="/images/tx-logo.webp"
                     alt="Tx Digital Marketing Logo"
+                    width={640}
+                    height={426}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-center"
                   />
                 </div>
@@ -181,8 +192,12 @@ export const CorporateHero: React.FC = () => {
               <div className="flex items-start justify-between mb-4">
                 <div className="w-14 h-14 rounded-xl bg-[#F8F7F4] border border-[#C8961E]/40 p-1.5 flex items-center justify-center group-hover:scale-105 transition-transform shadow-sm overflow-hidden">
                   <img
-                    src="/images/consulting-logo.jpg"
+                    src="/images/consulting-logo.webp"
                     alt="Consulting & Training Division Logo"
+                    width={466}
+                    height={547}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -221,8 +236,12 @@ export const CorporateHero: React.FC = () => {
               <div className="flex items-start justify-between mb-4">
                 <div className="w-16 h-12 rounded-xl bg-black border border-purple-500/40 flex items-center justify-center group-hover:scale-105 transition-transform shadow-sm overflow-hidden">
                   <img
-                    src="/images/branding-logo.jpg"
+                    src="/images/branding-logo.webp"
                     alt="Branding & Promotion Division Logo"
+                    width={640}
+                    height={426}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-center"
                   />
                 </div>

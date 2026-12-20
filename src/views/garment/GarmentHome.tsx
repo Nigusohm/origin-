@@ -18,15 +18,20 @@ export const GarmentHome: React.FC<GarmentHomeProps> = ({ products = initialProd
     <main data-division="bvibe" className="bg-[#0A0A0A] text-[#F5EEE4] min-h-screen">
       
       {/* Garment Division Hero */}
-      <section className="relative min-h-[85vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-12 pb-20 bg-gradient-to-b from-[#0A0A0A] via-[#111318] to-[#0A0A0A] overflow-hidden">
+      <section className="relative min-h-[70vh] sm:min-h-[82vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-14 sm:pb-20 bg-gradient-to-b from-[#0A0A0A] via-[#111318] to-[#0A0A0A] overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(#C84B1A_1px,transparent_1px)] [background-size:24px_24px] opacity-15" />
         
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
+        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-5 sm:space-y-6">
           <div className="mx-auto flex justify-center">
             <img
-              src="/images/bvibe-logo.png"
+              src="/images/bvibe-logo.webp"
               alt="B-VIBE Garment Official Logo"
-              className="h-24 sm:h-32 w-auto object-contain drop-shadow-[0_10px_28px_rgba(200,75,26,0.22)]"
+              width={640}
+              height={361}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              className="h-20 sm:h-28 lg:h-32 w-auto max-w-[80vw] object-contain drop-shadow-[0_10px_28px_rgba(200,75,26,0.22)]"
             />
           </div>
 
@@ -43,16 +48,16 @@ export const GarmentHome: React.FC<GarmentHomeProps> = ({ products = initialProd
             From handwoven Habesha silk dresses to bulk corporate uniform suites, B-VIBE delivers export-ready textile craftsmanship from our Addis Ababa industrial facility.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-4">
             <Link
               href="/garment/shop"
-              className="px-8 py-3.5 bg-[#C84B1A] text-white rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-[#C84B1A]/90 shadow-xl shadow-[#C84B1A]/20 flex items-center gap-2"
+              className="px-8 py-3.5 bg-[#C84B1A] text-white rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-[#C84B1A]/90 shadow-xl shadow-[#C84B1A]/20 flex items-center justify-center gap-2"
             >
               Shop Apparel Collection <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/garment/wholesale"
-              className="px-8 py-3.5 border border-[#D4B896]/40 text-[#D4B896] rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-white/5 transition-colors"
+              className="px-8 py-3.5 border border-[#D4B896]/40 text-[#D4B896] rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-white/5 transition-colors text-center"
             >
               B2B Wholesale Portal
             </Link>
@@ -76,21 +81,27 @@ export const GarmentHome: React.FC<GarmentHomeProps> = ({ products = initialProd
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           <div className="group relative rounded-3xl overflow-hidden border border-white/10 bg-[#111318] shadow-2xl">
             <img
-              src="/images/bvibe-arid-women.jpg"
+              src="/images/bvibe-arid-women.webp"
               alt="B-VIBE The Arid Collection — Women's Breathable Ethiopian Cotton"
-              className="w-full h-[460px] object-cover object-top group-hover:scale-105 transition-transform duration-700"
+              width={768}
+              height={1024}
               loading="lazy"
+              decoding="async"
+              className="w-full h-auto sm:h-[460px] lg:h-[520px] object-cover object-top group-hover:scale-105 transition-transform duration-700"
             />
           </div>
           <div className="group relative rounded-3xl overflow-hidden border border-white/10 bg-[#111318] shadow-2xl">
             <img
-              src="/images/bvibe-arid-men.jpg"
+              src="/images/bvibe-arid-men.webp"
               alt="B-VIBE The Arid Collection — Men's Breathable Cotton"
-              className="w-full h-[460px] object-cover object-top group-hover:scale-105 transition-transform duration-700"
+              width={768}
+              height={1024}
               loading="lazy"
+              decoding="async"
+              className="w-full h-auto sm:h-[460px] lg:h-[520px] object-cover object-top group-hover:scale-105 transition-transform duration-700"
             />
           </div>
         </div>

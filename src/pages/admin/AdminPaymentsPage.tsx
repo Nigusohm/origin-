@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { useOutletContext } from 'react-router-dom';
@@ -126,7 +126,7 @@ export default function AdminPaymentsPage() {
 
   return (
     <div className="space-y-6 font-jakarta">
-      <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <span className="text-xs uppercase font-bold text-[#06D6A0] tracking-wider">Division Finance Audit</span>
           <h1 className="text-3xl font-cormorant font-bold text-[#F4F1EC]">Payment Proof Receipt Verification Queue</h1>
@@ -169,7 +169,7 @@ export default function AdminPaymentsPage() {
                 <div className="flex items-center gap-4">
                   {payment.proof_file_url ? (
                     <div className="relative w-16 h-16 rounded-2xl overflow-hidden bg-black border border-white/20 shrink-0">
-                      <img src={payment.proof_file_url} alt="Proof Thumbnail" className="w-full h-full object-cover" />
+                      <img src={payment.proof_file_url} alt="Proof Thumbnail" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     </div>
                   ) : (
                     <CreditCard className="w-10 h-10 text-[#C8961E]" />
@@ -237,6 +237,8 @@ export default function AdminPaymentsPage() {
                 <img
                   src={selectedPayment.proof_file_url}
                   alt="Proof Full Size"
+                  loading="lazy"
+                  decoding="async"
                   className="max-w-full max-h-full object-contain rounded-xl"
                 />
               ) : (

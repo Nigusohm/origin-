@@ -7,31 +7,31 @@ export const LookbookSlider: React.FC = () => {
     {
       title: 'The Arid Collection — Women',
       season: '100% Breathable Ethiopian Cotton · Sizes S–XXL',
-      image: '/images/bvibe-arid-women.jpg',
+      image: '/images/bvibe-arid-women.webp',
       tag: 'Proudly Made in Ethiopia'
     },
     {
       title: 'The Arid Collection — Men',
       season: 'Heavy Breathable Cotton · Addis Ababa Gerji',
-      image: '/images/bvibe-arid-men.jpg',
+      image: '/images/bvibe-arid-men.webp',
       tag: 'New Release 2026'
     },
     {
       title: 'Royal Sheger Collection',
       season: 'Autumn / Winter 2026',
-      image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=1200',
+      image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=75&w=900',
       tag: 'Handspun Habesha Silk'
     },
     {
       title: 'Executive Ethio-Bespoke',
       season: 'Corporate Uniform Suite',
-      image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=1200',
+      image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=75&w=900',
       tag: 'Hospitality & Aviation'
     },
     {
       title: 'Heritage Mini-Me',
       season: 'Family Celebration Line',
-      image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=1200',
+      image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=75&w=900',
       tag: 'Pure Cotton Embroidery'
     }
   ];
@@ -55,17 +55,19 @@ export const LookbookSlider: React.FC = () => {
       </div>
 
       {/* Scroll Snap Gallery */}
-      <div className="flex gap-6 overflow-x-auto pb-6 scroll-snap-x snap-mandatory no-scrollbar">
+      <div className="flex gap-4 sm:gap-6 overflow-x-auto pb-6 scroll-snap-x snap-mandatory no-scrollbar">
         {lookbookItems.map((item, idx) => (
           <div
             key={idx}
-            className="snap-center shrink-0 w-[85vw] sm:w-[500px] h-[380px] relative rounded-2xl overflow-hidden border border-white/10 dark:border-white/10 group shadow-2xl"
+            className="snap-center shrink-0 w-[86vw] sm:w-[420px] lg:w-[480px] h-[320px] sm:h-[380px] relative rounded-2xl overflow-hidden border border-white/10 dark:border-white/10 group shadow-2xl"
           >
             <img
               src={item.image}
               alt={item.title}
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent pointer-events-none" />
             

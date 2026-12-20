@@ -87,7 +87,7 @@ export default function CustomerAccountPage() {
         <div className="bg-[#111318] border border-white/10 p-6 sm:p-8 rounded-3xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-2xl">
           <div className="flex items-center gap-4">
             <div className="w-16 h-16 rounded-2xl bg-[#C8961E] text-[#080A0F] font-bold text-2xl flex items-center justify-center overflow-hidden border-2 border-[#C8961E]/40 shrink-0">
-              {user.avatar ? <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" /> : user.name[0]}
+              {user.avatar ? <img src={user.avatar} alt={user.name} loading="lazy" decoding="async" className="w-full h-full object-cover" /> : user.name[0]}
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -363,7 +363,7 @@ export default function CustomerAccountPage() {
                       <div className="flex items-center gap-3">
                         {rec.payment_proof?.file_url ? (
                           <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-black border border-white/10 shrink-0">
-                            <img src={rec.payment_proof.file_url} alt="Proof" className="w-full h-full object-cover" />
+                            <img src={rec.payment_proof.file_url} alt="Proof" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                           </div>
                         ) : (
                           <FileText className="w-8 h-8 text-[#C8961E]" />
@@ -447,6 +447,8 @@ export default function CustomerAccountPage() {
                     <img
                       src={selectedRecord.payment_proof.file_url}
                       alt="Payment receipt"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-contain"
                     />
                   </div>

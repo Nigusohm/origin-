@@ -94,10 +94,12 @@ if (isPublicAdminPath) {
       <header className="bg-[#111318] border-b border-white/10 px-4 sm:px-8 py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <img
-            src="/images/oe-logo.png"
+            src="/images/oe-logo.webp"
             alt="Origin & Everlasting Trading PLC"
             width={591}
             height={405}
+            loading="eager"
+            decoding="async"
             className="h-12 sm:h-14 w-auto max-w-[120px] object-contain aspect-[591/405] shrink-0 drop-shadow-md"
           />
           <div>
@@ -112,7 +114,7 @@ if (isPublicAdminPath) {
         </div>
 
         {/* Division Filter Bar & Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full md:w-auto">
           {isSuperAdmin ? (
             <div className="flex items-center gap-2 bg-[#080A0F] border border-white/10 p-1.5 rounded-xl text-xs">
               <Filter className="w-3.5 h-3.5 text-[#06D6A0] ml-1" />

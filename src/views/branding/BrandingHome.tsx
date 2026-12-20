@@ -46,7 +46,7 @@ const FALLBACK_SERVICES: BrandingService[] = [
     slug: 'brand-strategy-corporate-identity',
     title: 'Brand Strategy & Corporate Identity Suite',
     excerpt: 'Comprehensive brand strategy, visual positioning, and corporate identity systems tailored to East African enterprise standards.',
-    image_url: 'https://images.unsplash.com/photo-1542744094-3a3172720177?auto=format&fit=crop&q=80&w=1200',
+    image_url: 'https://images.unsplash.com/photo-1542744094-3a3172720177?auto=format&fit=crop&q=75&w=900',
     features: ['Brand Architecture & Positioning', 'Logo & Typography Design System', 'Brand Book & Usage Guidelines', 'Stationery & Executive Collateral'],
     metadata: { category: 'brand-identity', badge: 'Core Solution' },
   },
@@ -55,7 +55,7 @@ const FALLBACK_SERVICES: BrandingService[] = [
     slug: 'promotional-campaigns-event-branding',
     title: 'Promotional Campaigns & Event Promotion',
     excerpt: 'High-impact promotional campaign creation, exhibition stand design, outdoor media assets, and event collateral production.',
-    image_url: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&q=80&w=1200',
+    image_url: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&q=75&w=900',
     features: ['Event Visual Identity & Signage', 'Exhibition Booth Design', 'Promotional Merchandising', 'Campaign Assets & Multi-channel Collateral'],
     metadata: { category: 'promotional-campaigns', badge: 'Event Ready' },
   },
@@ -64,7 +64,7 @@ const FALLBACK_SERVICES: BrandingService[] = [
     slug: 'digital-content-creation',
     title: 'Digital Content Creation & Collateral',
     excerpt: 'Motion graphics, social media templates, presentation design, and branded digital asset production for corporate and institutional clients.',
-    image_url: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=1200',
+    image_url: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=75&w=900',
     features: ['Social Media Visual Templates', 'Branded Presentation Decks', 'Motion Graphics & Video Bumpers', 'Digital Ad Creatives (All Formats)'],
     metadata: { category: 'digital-content', badge: 'Digital First' },
   },
@@ -108,7 +108,7 @@ export const BrandingHome: React.FC = () => {
       className="bg-[#080A0F] text-[#F4F1EC] min-h-screen font-jakarta transition-colors duration-200"
     >
       {/* ── Hero ───────────────────────────────────────────────────────────── */}
-      <section className="relative min-h-[85vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-12 pb-20 bg-gradient-to-b from-[#051A13] via-[#080A0F] to-[#080A0F] overflow-hidden">
+      <section className="relative min-h-[70vh] sm:min-h-[82vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-14 sm:pb-20 bg-gradient-to-b from-[#051A13] via-[#080A0F] to-[#080A0F] overflow-hidden">
         {/* Dot grid */}
         <div className="absolute inset-0 bg-[radial-gradient(#06D6A0_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.08]" />
 
@@ -122,8 +122,13 @@ export const BrandingHome: React.FC = () => {
           {/* Logo */}
           <div className="mx-auto w-40 h-28 sm:w-48 sm:h-32 rounded-2xl bg-black border-2 border-purple-500/40 overflow-hidden shadow-2xl shadow-purple-500/20">
             <img
-              src="/images/branding-logo.jpg"
+              src="/images/branding-logo.webp"
               alt="Branding & Promotion Division Logo"
+              width={640}
+              height={426}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
               className="w-full h-full object-cover object-center"
             />
           </div>
@@ -146,16 +151,16 @@ export const BrandingHome: React.FC = () => {
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-4">
             <Link
               href="/enquire/new?title=Brand+Strategy+%26+Identity+Brief&division=branding"
-              className="px-8 py-4 bg-[#06D6A0] text-[#080A0F] rounded-xl font-bold text-xs uppercase tracking-wider shadow-xl shadow-emerald-500/15 hover:bg-[#059669] hover:text-white hover:shadow-emerald-500/30 flex items-center gap-2 transition-all active:scale-[0.98]"
+              className="px-8 py-4 bg-[#06D6A0] text-[#080A0F] rounded-xl font-bold text-xs uppercase tracking-wider shadow-xl shadow-emerald-500/15 hover:bg-[#059669] hover:text-white hover:shadow-emerald-500/30 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
             >
               Request Brand Brief <MessageSquare className="w-4 h-4" />
             </Link>
             <Link
               href="/contact"
-              className="px-8 py-4 border border-[#06D6A0]/40 text-[#F4F1EC] rounded-xl font-bold text-xs uppercase tracking-wider bg-white/5 hover:text-[#06D6A0] hover:bg-[#06D6A0]/10 transition-all shadow-sm"
+              className="px-8 py-4 border border-[#06D6A0]/40 text-[#F4F1EC] rounded-xl font-bold text-xs uppercase tracking-wider bg-white/5 hover:text-[#06D6A0] hover:bg-[#06D6A0]/10 transition-all shadow-sm text-center"
             >
               Contact Branding Lead
             </Link>
@@ -213,6 +218,8 @@ export const BrandingHome: React.FC = () => {
                     <img
                       src={svc.image_url}
                       alt={svc.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#111318]/80 to-transparent" />
@@ -301,7 +308,7 @@ export const BrandingHome: React.FC = () => {
                 >
                   <div className="relative h-40 bg-[#0A1A17] overflow-hidden">
                     {item.image_url ? (
-                      <img src={item.image_url} alt={displayTitle} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <img src={item.image_url} alt={displayTitle} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
                         <Sparkles className="w-12 h-12 text-[#06D6A0]/20" />
@@ -354,7 +361,7 @@ export const BrandingHome: React.FC = () => {
             Our branding team co-designs corporate identity systems tailored to your sector, audience, and market goals.
             From strategy to execution — we deliver brand experiences that endure.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
             <Link
               href="/enquire/new?title=Branding+%26+Corporate+Identity+Brief&division=branding"
               className="px-8 py-4 bg-[#06D6A0] text-[#080A0F] font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-[#059669] hover:text-white flex items-center gap-2 shadow-xl transition-all"

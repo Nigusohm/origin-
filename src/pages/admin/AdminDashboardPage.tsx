@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import Link from '@/components/shared/Link';
 import {
@@ -504,7 +504,7 @@ export default function AdminDashboardPage() {
                 <div className="flex items-center gap-4">
                   {payment.proof_file_url ? (
                     <div className="w-12 h-12 rounded-xl overflow-hidden bg-black border border-white/10 shrink-0">
-                      <img src={payment.proof_file_url} alt="Receipt thumbnail" className="w-full h-full object-cover" />
+                      <img src={payment.proof_file_url} alt="Receipt thumbnail" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     </div>
                   ) : (
                     <CreditCard className="w-8 h-8 text-[#C8961E]" />

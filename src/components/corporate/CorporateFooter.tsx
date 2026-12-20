@@ -89,17 +89,19 @@ export const CorporateFooter: React.FC = () => {
         </div>
 
         {/* Middle Section: Corporate Identity & 4 Division Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-8 sm:gap-10">
           
           {/* Column 1: Corporate Identity & HQ */}
-          <div className="md:col-span-2 lg:col-span-2 space-y-4">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-2 space-y-4">
             <Link href="/" className="inline-block" aria-label="Origin & Everlasting Trading PLC Home">
               <img
-                src="/images/oe-logo.png"
+                src="/images/oe-logo.webp"
                 alt="Origin & Everlasting Trading PLC"
                 width={591}
                 height={405}
-                className="w-[190px] sm:w-[220px] max-w-full h-auto object-contain aspect-[591/405] drop-shadow-[0_6px_20px_rgba(0,0,0,0.4)]"
+                loading="lazy"
+                decoding="async"
+                className="w-[180px] sm:w-[220px] max-w-full h-auto object-contain aspect-[591/405] drop-shadow-[0_6px_20px_rgba(0,0,0,0.4)]"
               />
             </Link>
 
@@ -120,9 +122,9 @@ export const CorporateFooter: React.FC = () => {
                 <Phone className="w-4 h-4 text-[#C8961E] shrink-0" />
                 <span>+251 11 667 9200 / +251 91 123 4567</span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 min-w-0">
                 <Mail className="w-4 h-4 text-[#C8961E] shrink-0" />
-                <span>contact@originandeverlasting.com</span>
+                <span className="break-all sm:break-normal">contact@originandeverlasting.com</span>
               </div>
             </div>
           </div>

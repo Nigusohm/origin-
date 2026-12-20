@@ -17,14 +17,19 @@ export const DigitalHome: React.FC<DigitalHomeProps> = ({ caseStudies = initialC
     <main data-division="tx" className="bg-[#060810] text-[#F8FAFC] min-h-screen">
       
       {/* Hero Section */}
-      <section className="relative min-h-[85vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-12 pb-20 bg-gradient-to-b from-[#060810] via-[#0D1322] to-[#060810] overflow-hidden">
+      <section className="relative min-h-[70vh] sm:min-h-[82vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-14 sm:pb-20 bg-gradient-to-b from-[#060810] via-[#0D1322] to-[#060810] overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(#2563EB_1px,transparent_1px)] [background-size:24px_24px] opacity-20" />
 
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
-          <div className="mx-auto w-44 h-28 sm:w-52 sm:h-32 rounded-2xl bg-black border-2 border-[#2563EB]/50 overflow-hidden shadow-2xl shadow-[#2563EB]/25">
+        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-5 sm:space-y-6">
+          <div className="mx-auto w-40 h-[104px] sm:w-52 sm:h-32 rounded-2xl bg-black border-2 border-[#2563EB]/50 overflow-hidden shadow-2xl shadow-[#2563EB]/25">
             <img
-              src="/images/tx-logo.jpg"
+              src="/images/tx-logo.webp"
               alt="Tx Digital Marketing Official Logo"
+              width={640}
+              height={426}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
               className="w-full h-full object-cover object-center"
             />
           </div>
@@ -42,16 +47,16 @@ export const DigitalHome: React.FC<DigitalHomeProps> = ({ caseStudies = initialC
             Tˣ accelerates enterprise market share across Ethiopia and East Africa through localized TikTok campaigns, Telegram growth engines, and high-converting performance media.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-4">
             <Link
               href="/digital/packages"
-              className="px-8 py-3.5 bg-[#2563EB] text-white rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-[#2563EB]/90 shadow-xl shadow-[#2563EB]/20 flex items-center gap-2"
+              className="px-8 py-3.5 bg-[#2563EB] text-white rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-[#2563EB]/90 shadow-xl shadow-[#2563EB]/20 flex items-center justify-center gap-2"
             >
               Build Agency Package <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/digital/portfolio"
-              className="px-8 py-3.5 border border-[#2563EB]/40 text-[#F8FAFC] rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-white/5 transition-colors"
+              className="px-8 py-3.5 border border-[#2563EB]/40 text-[#F8FAFC] rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-white/5 transition-colors text-center"
             >
               View Client Case Studies
             </Link>
@@ -68,8 +73,8 @@ export const DigitalHome: React.FC<DigitalHomeProps> = ({ caseStudies = initialC
           </h2>
         </div>
         <BeforeAfterSlider
-          beforeImage="https://images.unsplash.com/photo-1542744094-3a3121699964?auto=format&fit=crop&w=1200&q=80"
-          afterImage="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80"
+          beforeImage="https://images.unsplash.com/photo-1542744094-3a3121699964?auto=format&fit=crop&w=900&q=75"
+          afterImage="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=75"
           beforeLabel="Legacy Static Brand"
           afterLabel="Tˣ Dynamic Omnichannel"
         />
@@ -77,7 +82,7 @@ export const DigitalHome: React.FC<DigitalHomeProps> = ({ caseStudies = initialC
 
       {/* Case Studies Grid */}
       <section className="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
           <div>
             <span className="text-xs uppercase font-mono-code text-[#2563EB]">Track Record</span>
             <h2 className="text-2xl sm:text-4xl font-cormorant font-bold text-[#F8FAFC] mt-1">Verified Client Campaign Records</h2>
