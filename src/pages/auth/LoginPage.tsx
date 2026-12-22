@@ -9,7 +9,7 @@ import { Lock, Mail, ArrowRight, ShieldCheck, UserCheck } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
 const loginSchema = z.object({
-  email: z.string().email('Please enter a valid corporate email or phone number'),
+  email: z.string().trim().toLowerCase().email('Please enter a valid email address'),
   password: z.string().min(6, 'Password must be at least 6 characters'),
 });
 
@@ -68,12 +68,13 @@ function LoginContent() {
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 font-jakarta text-xs">
           <div>
-            <label className="block text-[#8A9AAF] uppercase font-bold tracking-wider mb-1">Corporate Email or Phone</label>
+            <label className="block text-[#8A9AAF] uppercase font-bold tracking-wider mb-1">Email Address</label>
             <div className="relative">
               <Mail className="w-4 h-4 text-[#8A9AAF] absolute left-3 top-3" />
               <input
                 {...register('email')}
-                type="text"
+                type="email"
+                autoComplete="email"
                 className="w-full pl-9 pr-4 py-2.5 bg-[#080A0F] border border-white/10 rounded-xl text-[#F4F1EC] focus:border-[#C8961E] outline-none"
                 placeholder="name@company.com"
               />

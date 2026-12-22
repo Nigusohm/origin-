@@ -10,9 +10,9 @@ import { useAuth } from '@/context/AuthContext';
 
 const signupSchema = z
   .object({
-    name: z.string().min(2, 'Name must be at least 2 characters'),
-    email: z.string().email('Please enter a valid email address'),
-    phone: z.string().min(9, 'Please enter a valid phone number (e.g. +251...)'),
+    name: z.string().trim().min(2, 'Name must be at least 2 characters'),
+    email: z.string().trim().toLowerCase().email('Please enter a valid email address'),
+    phone: z.string().trim().min(9, 'Please enter a valid phone number (e.g. +251...)'),
     password: z.string().min(6, 'Password must be at least 6 characters'),
     confirmPassword: z.string().min(6, 'Please confirm your password'),
     acceptTerms: z.literal(true, {
@@ -31,6 +31,8 @@ function SignupContent() {
   const [searchParams] = useSearchParams();
   const returnUrl = searchParams.get('returnUrl') || '/account';
   const { signup } = useAuth();
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
   const {
     register,
@@ -44,8 +46,21 @@ function SignupContent() {
   });
 
   const onSubmit = async (data: SignupFormData) => {
+    setErrorMsg(null);
+    setSuccessMsg(null);
     const res = await signup(data.name, data.email, data.phone, data.password);
-    if (res.success) navigate(returnUrl);
+    if (!res.success) {
+      setErrorMsg(res.message || 'Could not create your account. Please try again.');
+      return;
+    }
+    if (res.requiresEmailVerification) {
+      setSuccessMsg(
+        res.message ||
+          `We sent a verification link to ${data.email}. Please verify your email before signing in.`
+      );
+      return;
+    }
+    navigate(returnUrl);
   };
 
   return (
@@ -62,6 +77,25 @@ function SignupContent() {
           </p>
         </div>
 
+        {errorMsg && (
+          <div className="p-3 bg-[#C84B1A]/20 border border-[#C84B1A] text-[#C84B1A] rounded-xl text-xs font-bold text-center">
+            {errorMsg}
+          </div>
+        )}
+
+        {successMsg ? (
+          <div className="p-6 bg-[#080A0F] border border-[#06D6A0]/40 rounded-2xl text-center space-y-4">
+            <ShieldCheck className="w-10 h-10 text-[#06D6A0] mx-auto" />
+            <h2 className="text-lg font-bold text-[#F4F1EC]">Check Your Email</h2>
+            <p className="text-xs text-[#8A9AAF] leading-relaxed">{successMsg}</p>
+            <Link
+              href={`/login?returnUrl=${encodeURIComponent(returnUrl)}`}
+              className="inline-block px-6 py-3 bg-[#C8961E] text-[#080A0F] font-bold text-xs rounded-xl uppercase tracking-wider"
+            >
+              Go to Sign In
+            </Link>
+          </div>
+        ) : (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 font-jakarta text-xs">
           <div>
             <label className="block text-[#8A9AAF] uppercase font-bold tracking-wider mb-1">Full Name / Enterprise Name</label>
@@ -149,11 +183,12 @@ function SignupContent() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3.5 bg-[#C8961E] text-[#080A0F] rounded-xl font-bold uppercase tracking-wider hover:bg-[#C8961E]/90 transition-all flex items-center justify-center gap-2 shadow-lg"
+            className="w-full py-3.5 bg-[#C8961E] text-[#080A0F] rounded-xl font-bold uppercase tracking-wider hover:bg-[#C8961E]/90 transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-60"
           >
             {isSubmitting ? 'Creating Account...' : <>Register Account <ArrowRight className="w-4 h-4" /></>}
           </button>
         </form>
+        )}
 
         <div className="text-center text-xs text-[#8A9AAF]">
           Already have an account?{' '}

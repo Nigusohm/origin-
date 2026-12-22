@@ -1,12 +1,18 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shield, Lock, Mail, ArrowRight, Loader2, KeyRound } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
 export default function AdminLoginPage() {
   const navigate = useNavigate();
-  const { adminLogin, verifyAdminOtp } = useAuth();
+  const { user, loading: authLoading, adminLogin, verifyAdminOtp } = useAuth();
+
+  useEffect(() => {
+    if (!authLoading && user && user.role !== 'customer') {
+      navigate('/admin', { replace: true });
+    }
+  }, [authLoading, user, navigate]);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -42,7 +48,7 @@ const handleCredentials = async (e: React.FormEvent) => {
   setInfoMsg(null);
   setLoading(true);
   try {
-    const res = await adminLogin(email, password);
+    const res = await adminLogin(email.trim().toLowerCase(), password);
 
     if (res.success && res.requiresOtp === false) {
       navigate('/admin');
@@ -120,10 +126,11 @@ const handleCredentials = async (e: React.FormEvent) => {
                 <input
                   type="email"
                   required
+                  autoComplete="email"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   className="w-full pl-9 pr-4 py-2.5 bg-[#080A0F] border border-white/10 rounded-xl text-[#F4F1EC] focus:border-[#06D6A0] outline-none"
-                  placeholder="admin@origineverlasting.com"
+                  placeholder="admin@originandeverlasting.com"
                 />
               </div>
             </div>

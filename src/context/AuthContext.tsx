@@ -8,7 +8,7 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<{ success: boolean; message?: string }>;
   adminLogin: (email: string, password: string) => Promise<{ success: boolean; message?: string; requiresOtp?: boolean; devOtp?: string }>;
   verifyAdminOtp: (email: string, otp: string) => Promise<{ success: boolean; message?: string }>;
-  signup: (name: string, email: string, phone: string, password: string) => Promise<{ success: boolean; message?: string }>;
+  signup: (name: string, email: string, phone: string, password: string) => Promise<{ success: boolean; message?: string; requiresEmailVerification?: boolean }>;
   logout: () => Promise<void>;
   verifyEmail: (email: string, token: string) => Promise<{ success: boolean; message?: string }>;
   forgotPassword: (email: string) => Promise<{ success: boolean; message: string }>;
@@ -17,15 +17,20 @@ interface AuthContextType {
 
 // ── Supabase access-token stored in sessionStorage (client only) ──────────────
 const TOKEN_KEY = 'oe_access_token';
+const AUTH_TYPE_KEY = 'oe_auth_type';
 
-function saveToken(token: string | null) {
+function saveToken(token: string | null, authType?: 'admin' | 'customer') {
   if (typeof window === 'undefined') return;
   if (token) {
     localStorage.setItem(TOKEN_KEY, token);
     sessionStorage.setItem(TOKEN_KEY, token);
+    if (authType) {
+      localStorage.setItem(AUTH_TYPE_KEY, authType);
+    }
   } else {
     localStorage.removeItem(TOKEN_KEY);
     sessionStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(AUTH_TYPE_KEY);
   }
 }
 
@@ -73,7 +78,7 @@ function mapBackendUser(raw: any): User {
   };
 }
 
-// ── Helper: POST to Next.js API proxy with optional Bearer token ───────────────
+// ── Helper: POST to API proxy with optional Bearer token ──────────────────────
 async function apiPost(path: string, body: unknown, token?: string | null) {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (token) {
@@ -82,7 +87,9 @@ async function apiPost(path: string, body: unknown, token?: string | null) {
   }
   const res = await fetch(path, { method: 'POST', headers, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
-  return { ok: res.ok, data };
+  const firstIssue = Array.isArray(data?.issues) ? data.issues[0]?.message : undefined;
+  const errorMessage = firstIssue || data?.error || (res.status >= 500 ? 'Server temporarily unavailable. Please try again in a moment.' : undefined);
+  return { ok: res.ok, status: res.status, data: errorMessage ? { ...data, error: errorMessage } : data };
 }
 
 // ── Demo staff accounts for convenience role-switching (not for real login) ───
@@ -129,39 +136,69 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           Authorization: `Bearer ${token}`,
           'X-Admin-Session-Token': token,
         };
+        const storedType = localStorage.getItem(AUTH_TYPE_KEY);
 
-        // First try admin session restore (for division admins / super admins)
-        // /api/admin/auth/me returns flat { id, email, name, role, division, isSuperAdmin }
-        const adminRes = await fetch('/api/admin/auth/me', { headers });
-        if (adminRes.ok) {
-          const adminData = await adminRes.json();
-          // Valid admin me response has id + role
-          if (adminData.id && adminData.role && adminData.role !== 'customer') {
-            const mapped = mapBackendUser({
-              id: adminData.id,
-              email: adminData.email,
-              name: adminData.name,
-              role: adminData.role,
-              division: adminData.division,
-            });
-            setUser(mapped);
-            setLoading(false);
-            return;
+        const tryAdminMe = async (): Promise<'ok' | 'unauth' | 'error'> => {
+          const adminRes = await fetch('/api/admin/auth/me', { headers });
+          if (adminRes.ok) {
+            const adminData = await adminRes.json();
+            if (adminData.id && adminData.role && adminData.role !== 'customer') {
+              setUser(
+                mapBackendUser({
+                  id: adminData.id,
+                  email: adminData.email,
+                  name: adminData.name,
+                  role: adminData.role,
+                  division: adminData.division,
+                })
+              );
+              localStorage.setItem(AUTH_TYPE_KEY, 'admin');
+              return 'ok';
+            }
+          }
+          if (adminRes.status === 401 || adminRes.status === 403) return 'unauth';
+          return 'error';
+        };
+
+        const tryCustomerMe = async (): Promise<'ok' | 'unauth' | 'error'> => {
+          const res = await fetch('/api/auth/me', { headers });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.user) {
+              setUser(mapBackendUser(data.user));
+              return 'ok';
+            }
+            return 'unauth';
+          }
+          if (res.status === 401 || res.status === 403) return 'unauth';
+          return 'error';
+        };
+
+        if (storedType === 'customer') {
+          const cust = await tryCustomerMe();
+          if (cust === 'unauth') {
+            const adm = await tryAdminMe();
+            if (adm === 'unauth') {
+              saveToken(null);
+              setUser(null);
+            }
+          }
+        } else {
+          const adm = await tryAdminMe();
+          if (adm === 'unauth') {
+            const cust = await tryCustomerMe();
+            if (cust === 'ok') {
+              localStorage.setItem(AUTH_TYPE_KEY, 'customer');
+            } else if (cust === 'unauth') {
+              // Only wipe the stored token when backend explicitly confirms it is invalid/expired.
+              // Transient 5xx/cold-start errors must not log the user out.
+              saveToken(null);
+              setUser(null);
+            }
           }
         }
-
-        // Fallback: try customer auth
-        const res = await fetch('/api/auth/me', { headers });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.user) setUser(mapBackendUser(data.user));
-          else { saveToken(null); setUser(null); }
-        } else {
-          saveToken(null);
-          setUser(null);
-        }
       } catch {
-        setLoading(false);
+        // Keep stored token on transient network errors.
       } finally {
         setLoading(false);
       }
@@ -172,12 +209,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const login = useCallback(async (email: string, password: string) => {
     try {
-      const { ok, data } = await apiPost('/api/auth/login', { email, password });
+      const normalizedEmail = email.trim().toLowerCase();
+      const { ok, data } = await apiPost('/api/auth/login', { email: normalizedEmail, password });
       if (!ok) return { success: false, message: data.error || 'Login failed' };
 
-      if (data.session?.access_token) saveToken(data.session.access_token);
-      if (data.user) {
-        const mapped = mapBackendUser(data.user);
+      const mapped = data.user ? mapBackendUser(data.user) : null;
+      const isStaff = mapped && mapped.role !== 'customer';
+      if (data.session?.access_token) {
+        saveToken(data.session.access_token, isStaff ? 'admin' : 'customer');
+      }
+      if (mapped) {
         setUser(mapped);
         localStorage.removeItem('oe_demo_override');
       }
@@ -187,54 +228,39 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  // ── Admin login — Step 1: email+password → triggers OTP email ────────────────
-  // const adminLogin = useCallback(async (email: string, password: string) => {
-  //   try {
-  //     const { ok, data } = await apiPost('/api/admin/auth/login', { email, password });
-  //     if (!ok) return { success: false, message: data.error || 'Invalid admin credentials' };
-  //     // Step 1 success: OTP has been sent to email
-  //     return { success: true, requiresOtp: true, message: data.message, devOtp: data.devOtp };
-  //   } catch {
-  //     return { success: false, message: 'Network error — please check your connection.' };
-  //   }
-  // }, []);
+  // ── Admin login — Step 1: email+password → triggers OTP email (or full session if OTP disabled) ──
+  const adminLogin = useCallback(async (email: string, password: string) => {
+    try {
+      const normalizedEmail = email.trim().toLowerCase();
+      const { ok, data } = await apiPost('/api/admin/auth/login', { email: normalizedEmail, password });
+      if (!ok) return { success: false, message: data.error || 'Invalid admin credentials' };
 
+      // OTP disabled backend-side (REQUIRE_ADMIN_OTP=false) — full session returned immediately
+      if (data.sessionToken && data.staff) {
+        saveToken(data.sessionToken, 'admin');
+        const mapped = mapBackendUser(data.staff);
+        setUser(mapped);
+        localStorage.removeItem('oe_demo_override');
+        return { success: true, requiresOtp: false, message: data.message };
+      }
 
-// ── Admin login — Step 1: email+password → triggers OTP email (or full session if OTP disabled) ──
-const adminLogin = useCallback(async (email: string, password: string) => {
-  try {
-    const { ok, data } = await apiPost('/api/admin/auth/login', { email, password });
-    if (!ok) return { success: false, message: data.error || 'Invalid admin credentials' };
-
-    // OTP disabled backend-side (REQUIRE_ADMIN_OTP=false) — full session returned immediately
-    if (data.sessionToken && data.staff) {
-      saveToken(data.sessionToken);
-      const mapped = mapBackendUser(data.staff);
-      setUser(mapped);
-      localStorage.removeItem('oe_demo_override');
-      return { success: true, requiresOtp: false, message: data.message };
+      // Normal flow — OTP has been sent to email
+      return { success: true, requiresOtp: true, message: data.message, devOtp: data.devOtp };
+    } catch {
+      return { success: false, message: 'Network error — please check your connection.' };
     }
-
-    // Normal flow — OTP has been sent to email
-    return { success: true, requiresOtp: true, message: data.message, devOtp: data.devOtp };
-  } catch {
-    return { success: false, message: 'Network error — please check your connection.' };
-  }
-}, []);
-
-
-
-
+  }, []);
 
   // ── Admin login — Step 2: OTP → session token + user ──────────────────────
   const verifyAdminOtp = useCallback(async (email: string, otp: string) => {
     try {
-      const { ok, data } = await apiPost('/api/admin/auth/verify-otp', { email, otp });
+      const normalizedEmail = email.trim().toLowerCase();
+      const { ok, data } = await apiPost('/api/admin/auth/verify-otp', { email: normalizedEmail, otp: otp.trim() });
       if (!ok) return { success: false, message: data.error || 'Invalid or expired OTP' };
 
       // Step 2 success: sessionToken + staff object returned
       const token = data.sessionToken || data.session_token || data.token;
-      if (token) saveToken(token);
+      if (token) saveToken(token, 'admin');
 
       if (data.staff) {
         const mapped = mapBackendUser(data.staff);
@@ -249,11 +275,32 @@ const adminLogin = useCallback(async (email: string, password: string) => {
 
   const signup = useCallback(async (name: string, email: string, phone: string, password: string) => {
     try {
-      const { ok, data } = await apiPost('/api/auth/register', { name, email, phone, password, role: 'customer' });
+      const normalizedEmail = email.trim().toLowerCase();
+      const { ok, data } = await apiPost('/api/auth/register', {
+        name: name.trim(),
+        email: normalizedEmail,
+        phone: phone.trim(),
+        password,
+        role: 'customer',
+      });
       if (!ok) return { success: false, message: data.error || 'Registration failed' };
 
-      if (data.user) setUser(mapBackendUser(data.user));
-      return { success: true, message: data.message };
+      const accessToken = data.session?.access_token;
+      if (accessToken) {
+        saveToken(accessToken, 'customer');
+        if (data.user) {
+          setUser(mapBackendUser(data.user));
+          localStorage.removeItem('oe_demo_override');
+        }
+        return { success: true, requiresEmailVerification: false, message: data.message };
+      }
+
+      // Email verification is required before a session token is issued.
+      return {
+        success: true,
+        requiresEmailVerification: true,
+        message: data.message || 'Account created! Please check your email inbox to verify your account before signing in.',
+      };
     } catch {
       return { success: false, message: 'Network error — please check your connection.' };
     }
@@ -286,7 +333,7 @@ const adminLogin = useCallback(async (email: string, password: string) => {
 
   const forgotPassword = useCallback(async (email: string) => {
     try {
-      const { ok, data } = await apiPost('/api/auth/forgot-password', { email });
+      const { ok, data } = await apiPost('/api/auth/forgot-password', { email: email.trim().toLowerCase() });
       if (!ok) return { success: false, message: data.error || 'Request failed' };
       return { success: true, message: data.message || `Reset link sent to ${email}` };
     } catch {

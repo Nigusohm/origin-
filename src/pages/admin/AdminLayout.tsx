@@ -8,7 +8,7 @@ import { DivisionType } from '@/types';
 
 export default function AdminLayout() {
   const { pathname } = useLocation();
-  const { user, logout } = useAuth();
+  const { user, loading, logout } = useAuth();
   const [selectedDivisionFilter, setSelectedDivisionFilter] = useState<DivisionType | 'all'>('all');
 
   // Change password modal state
@@ -28,6 +28,16 @@ const isPublicAdminPath = PUBLIC_ADMIN_PATHS.includes(pathname);
 if (isPublicAdminPath) {
   return <Outlet />;
 }
+  if (loading) {
+    return (
+      <main className="min-h-screen bg-[#080A0F] text-[#F4F1EC] flex items-center justify-center px-4 font-jakarta">
+        <div className="flex flex-col items-center gap-3">
+          <Loader2 className="w-7 h-7 animate-spin text-[#06D6A0]" />
+          <span className="text-xs uppercase tracking-[0.2em] text-[#8A9AAF]">Verifying admin session…</span>
+        </div>
+      </main>
+    );
+  }
   if (!user || user.role === 'customer') {
     return (
       <main className="min-h-screen bg-[#080A0F] text-[#F4F1EC] py-20 px-4 text-center space-y-4 font-jakarta">
